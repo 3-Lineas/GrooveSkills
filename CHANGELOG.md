@@ -4,6 +4,11 @@ All notable changes to `@3lineas/grooveskills` are documented in this file.
 
 For project-level version notes installed in your repository, see `.grooveskills/VERSIONS.md`.
 
+- **v1.29.0**:
+  - **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo Router, TypeScript, Valibot, plus optional recommended NativeWind, Zustand, and `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod, GoRouter, optional recommended Flutter UI, and explicit custom color palette prohibiting `ColorScheme.fromSeed` / Material tonal shaders).
+  - **Mobile Auto-Detection & Catalog**: Registered `react-native` and `flutter` in `AGENT_PROFILE_CATALOG` with automatic detection in `detectProjectContext` for `react-native`/`expo` (`package.json`) and `flutter` (`pubspec.yaml`).
+- **v1.29.0**:
+  - **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo / Expo Router, TypeScript, Valibot, optional recommended NativeWind, Zustand & `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod `Notifier`/`AsyncNotifier`, GoRouter, optional recommended Flutter UI, and explicit custom color palette without Material Design `ColorScheme.fromSeed` / tonal shaders), with automatic project detection in `project-detector.ts`.
 - **v1.28.4**:
   - **Optional Agent Skip (`None`) & Release Changelog**: Added explicit `None (skip specialized agent profiles)` option in `promptAgentProfiles`, moved full release history to `CHANGELOG.md`, and trimmed `README.md` `Recent Release Highlights` to the latest 5 releases.
 - **v1.28.3**:

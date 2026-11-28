@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, lstatSync, mkdtempSync, readFileSync, readlinkSync, rmSync } from "node:fs";
+import { existsSync, lstatSync, mkdtempSync, readFileSync, readlinkSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { installSkills } from "@/domains/installer/install-orchestrator";
@@ -17,6 +17,17 @@ async function runAgentProfileTests(): Promise<void> {
     assert.ok(mergedNext.includes("nextjs-architecture"), "Should include nextjs-architecture");
     assert.ok(!mergedNext.includes("react-create-page"), "Should exclude react-create-page");
     assert.ok(mergedNext.includes("hono"), "Should include hono");
+
+    const mergedReactNative = mergeProfileSkills(["react-native"], ["odd-ai"]);
+    assert.ok(mergedReactNative.includes("react-core"), "Should include react-core");
+    assert.ok(mergedReactNative.includes("react-advanced"), "Should include react-advanced");
+    assert.ok(mergedReactNative.includes("typescript-clean"), "Should include typescript-clean");
+
+    const mergedFlutter = mergeProfileSkills(["flutter"], ["odd-ai"]);
+    assert.ok(mergedFlutter.includes("flutter-architecture"), "Should include flutter-architecture");
+    assert.ok(mergedFlutter.includes("flutter-ui-layout"), "Should include flutter-ui-layout");
+    assert.ok(mergedFlutter.includes("dart-clean"), "Should include dart-clean");
+    assert.ok(mergedFlutter.includes("dart-testing"), "Should include dart-testing");
 
     // 2. Test installSkills with selectedAgentProfileIds
     const result = await installSkills({
@@ -91,6 +102,55 @@ async function runAgentProfileTests(): Promise<void> {
       existsSync(join(tempRoot, ".agents", "agents", "cf-turbo-hono-next.md")),
       "Remaining profile symlink should still exist"
     );
+
+    // 6. Verify react-native & flutter installation + auto-detection
+    const mobileRoot = mkdtempSync(join(tmpdir(), "grooveskills-mobile-profiles-"));
+    try {
+      writeFileSync(
+        join(mobileRoot, "package.json"),
+        JSON.stringify({ dependencies: { "react-native": "0.79.0", expo: "53.0.0" } })
+      );
+      writeFileSync(
+        join(mobileRoot, "pubspec.yaml"),
+        "name: demo_app\ndependencies:\n  flutter:\n    sdk: flutter\n"
+      );
+
+      const detectedMobile = detectProjectContext(mobileRoot);
+      assert.ok(
+        detectedMobile.suggestedAgentProfileIds?.includes("react-native"),
+        "Should auto-suggest react-native agent profile"
+      );
+      assert.ok(
+        detectedMobile.suggestedAgentProfileIds?.includes("flutter"),
+        "Should auto-suggest flutter agent profile"
+      );
+
+      const mobileInstall = await installSkills({
+        targetPath: mobileRoot,
+        selectedSkillIds: ["best-practices", "odd-ai"],
+        selectedAgents: ["antigravity", "claude", "gemini"],
+        forceOverwrite: true,
+        language: "es",
+        selectedAgentProfileIds: ["react-native", "flutter"],
+      });
+
+      assert.deepEqual(mobileInstall.installedAgentProfiles, ["react-native", "flutter"]);
+      const rnContent = readFileSync(
+        join(mobileRoot, ".grooveskills", "agents", "react-native.md"),
+        "utf-8"
+      );
+      assert.ok(rnContent.includes("name: react-native"), "React Native frontmatter should match");
+      assert.ok(!rnContent.includes("{{LANGUAGE_BLOCK}}"), "React Native language block should be replaced");
+
+      const flutterContent = readFileSync(
+        join(mobileRoot, ".grooveskills", "agents", "flutter.md"),
+        "utf-8"
+      );
+      assert.ok(flutterContent.includes("name: flutter"), "Flutter frontmatter should match");
+      assert.ok(!flutterContent.includes("{{LANGUAGE_BLOCK}}"), "Flutter language block should be replaced");
+    } finally {
+      rmSync(mobileRoot, { recursive: true, force: true });
+    }
 
     console.log("✅ ALL SPECIALIZED AGENT PROFILE TESTS PASSED.");
   } finally {

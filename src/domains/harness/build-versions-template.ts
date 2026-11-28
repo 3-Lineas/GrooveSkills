@@ -5,6 +5,16 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.29.0]
+- **Mobile Agent Profiles (\`React-Native\`, \`Flutter\`)**: Added \`react-native\` (Expo Router, TypeScript, Valibot, optional NativeWind, Zustand & \`@3lineas/groovepack\`) and \`flutter\` (Dart 3.x, Riverpod, GoRouter, optional Flutter UI & explicit custom color palette without Material shaders) to \`AGENT_PROFILE_CATALOG\` with automatic stack detection.
+
+---
+
+## [v1.29.0]
+- **Mobile Specialized Agent Profiles (\`React-Native\`, \`Flutter\`)**: Added \`agents/react-native.md\` (Expo / Expo Router, TypeScript, Valibot, optional recommended NativeWind, Zustand & \`@3lineas/groovepack\`) and \`agents/flutter.md\` (Dart 3.x, Riverpod \`Notifier\`/\`AsyncNotifier\`, GoRouter, optional recommended Flutter UI, and explicit custom color palette without Material Design \`ColorScheme.fromSeed\` / tonal shaders), with automatic project detection in \`project-detector.ts\`.
+
+---
+
 ## [v1.27.1]
 - **Strict \`useEffect\` Prohibition & Inline Derived State**: Added Golden Rule #11 in \`best-practices\`, Golden Rule #8 + Before/After \`const\` derived-state example in \`react-core\`, and reinforced \`react-advanced\` and \`react-create-page\` to strictly forbid \`useEffect\` by default (deriving state inline with \`const\`, running logic in event handlers, and reserving \`useEffect\` solely as a last resort for external systems).
 

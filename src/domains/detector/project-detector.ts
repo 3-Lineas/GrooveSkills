@@ -113,6 +113,9 @@ export function detectProjectContext(targetPath: string): ProjectContext {
   const hasNextOrVinext =
     dependencies.includes("next") || dependencies.includes("vinext");
   const hasReact = dependencies.includes("react");
+  const hasReactNative =
+    dependencies.includes("react-native") || dependencies.includes("expo");
+  const hasFlutter = dependencies.includes("flutter");
 
   const suggestedAgentProfileIds: string[] = [];
   if (hasHono && hasNextOrVinext) {
@@ -121,6 +124,13 @@ export function detectProjectContext(targetPath: string): ProjectContext {
     suggestedAgentProfileIds.push("cf-turbo-hono-react");
   } else if (hasNextOrVinext) {
     suggestedAgentProfileIds.push("cf-nextjs");
+  }
+
+  if (hasReactNative) {
+    suggestedAgentProfileIds.push("react-native");
+  }
+  if (hasFlutter) {
+    suggestedAgentProfileIds.push("flutter");
   }
 
   const initialAgents =

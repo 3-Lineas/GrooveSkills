@@ -24,7 +24,7 @@ AI coding assistants perform at their highest potential when they share your tea
 | :--- | :--- | :--- |
 | **1. Core Project Harness (`.grooveskills/`)** | Built-in project onboarding, persistent memory, and an Organic & Outcome-Driven (ODD) 3-lane workflow installed automatically. | Every session starts oriented on your stack, real scripts, ADR records, outcome hypotheses, and verified checklists. |
 | **2. Curated Architectural Skills** | Battle-tested engineering standards covering Clean Code, TypeScript 5.5+, Rust, Python, Valibot, Hono RPC, React 19, Vitest, and UX Writing. | Your AI assistant writes clean, modular, strictly typed code matching your team's conventions. |
-| **3. Specialized Agent Profiles (`agents/`)** | Ready-to-use agent personas (`CF-Turbo-Hono-Next`, `CF-Turbo-Hono-React`, `CF-Nextjs`) with full read/write/terminal permissions, Golden Rules, and mandatory `.grooveskills/` + Bitacora workflow. | Selectable directly in Antigravity, Claude Code, and Gemini CLI (`.agents/agents/`, `.claude/agents/`, `.gemini/agents/`) and auto-preselects stack skills. |
+| **3. Specialized Agent Profiles (`agents/`)** | Ready-to-use agent personas (`CF-Turbo-Hono-Next`, `CF-Turbo-Hono-React`, `CF-Nextjs`, `React-Native`, `Flutter`) with full read/write/terminal permissions, Golden Rules, and mandatory `.grooveskills/` + Bitacora workflow. | Selectable directly in Antigravity, Claude Code, and Gemini CLI (`.agents/agents/`, `.claude/agents/`, `.gemini/agents/`) and auto-preselects stack skills. |
 
 ---
 
@@ -143,6 +143,8 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.29.0**:
+  - **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo Router, TypeScript, Valibot, plus optional recommended NativeWind, Zustand, and `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod, GoRouter, optional recommended Flutter UI, and explicit custom color palette without Material tonal shaders) with automatic stack detection.
 - **v1.28.4**:
   - **Optional Agent Skip (`None`) & Release Changelog**: Added explicit `None (skip specialized agent profiles)` option in `promptAgentProfiles`, moved full release history to `CHANGELOG.md`, and trimmed `Recent Release Highlights` to the latest 5 releases.
 - **v1.28.3**:
@@ -154,12 +156,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
 - **v1.26.0**:
   - **Dart & Flutter Skills Suite (`dart-clean`, `dart-testing`, `flutter-architecture`, `flutter-ui-layout`)**: Added 4 cohesive skills with deep `references/` consolidating Google's official `dart-lang/skills` and `flutter/agent-plugins` patterns with GrooveSkills rules: strict `dart analyze`, `sealed` ADTs, `extension type const`, Primary Constructors, `package:checks`, Riverpod (`Notifier`/`AsyncNotifier`) with pure atomic Actions, `go_router`, `l10n`, adaptive layouts, and WCAG `Semantics`.
   - **Dart & Flutter Stack Detection & Onboarding**: Added auto-detection for `pubspec.yaml` (`dart` and `flutter`), `lib/` source directories, and `dart` / `flutter` CLI commands.
-- **v1.25.0**:
-  - **Go 1.27 Skills Suite (`go-clean`, `go-concurrency-safety`, `go-testing`)**: Added 3 Go 1.27 skills covering atomic actions (1 DB query/file), generic `Pipeline`, `encoding/json/v2`, `uuid.NewV7()`, `errors.AsType[*AppError]`, `log/slog`, `errgroup` + `SetLimit`, goroutine leak profiling, and 4-tier testing (`t.Context()`, `b.Loop()`, `-race` + `goleak`).
-  - **Wails v3 Desktop Architecture (`wails-architecture`)**: Added unified `wails-architecture` skill (mutually exclusive with `react-create-page`) enforcing pure Wails v3 APIs, thin Go bound services, IPC error sanitization, `@wailsio/runtime` events, and the GroovePack frontend bridge.
-  - **Go & Wails v3 Stack Detection & Onboarding**: Added auto-detection for `go.mod`, `build/config.yml`, `frontend/package.json`, `frontend/tsconfig.json`, `packageManager: "go"`, and `wails3` / `go test -race -count=1 ./...` commands.
-- **v1.24.0**:
-  - **GroovePack `v1.6.0` Support (`serviceBinding`, `fallbackBaseUrl`, `getHeaders` & `ApiCallInput<T>`)**: Updated `groovepack-api`, `nextjs-architecture`, `groovepack-actions-and-auth.md`, and `vinext-cloudflare.md` to document `createHonoClient<AppType>(config)`, native Cloudflare Service Binding support (`serviceBinding` + `fallbackBaseUrl`), per-request `getHeaders`, and direct `Promise` support in `apiAction`.
 
 ---
 
