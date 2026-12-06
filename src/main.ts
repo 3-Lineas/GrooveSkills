@@ -88,6 +88,8 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
           : context.suggestedSkillIds;
 
     const language = options.language ?? context.configuredLanguage ?? "es";
+    const bitacoraLanguage =
+      context.configuredBitacoraLanguage ?? language;
     const installedVersionLabel = context.installedVersion
       ? `v${context.installedVersion}`
       : context.hasLegacyConfigVersion
@@ -108,6 +110,7 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
       enableHarness: true,
       detectedDependencies: context.detectedDependencies,
       language,
+      bitacoraLanguage,
       forceOnboarding: false,
     });
 
@@ -124,6 +127,8 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
 
   if ((hasSkills && hasAgents) || isDirectHarness || isDirectInit) {
     const language = options.language ?? context.configuredLanguage ?? "es";
+    const bitacoraLanguage =
+      context.configuredBitacoraLanguage ?? language;
     const result = await installSkills({
       targetPath,
       selectedSkillIds: options.skills || [],
@@ -132,6 +137,7 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
       enableHarness: true,
       detectedDependencies: context.detectedDependencies,
       language,
+      bitacoraLanguage,
       forceOnboarding: options.forceOnboarding,
     });
 

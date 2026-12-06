@@ -11,6 +11,7 @@ import type { GrooveSkillsConfig, ProjectLanguage } from "@/types/harness.types"
 
 function readConfiguredState(targetPath: string): {
   language?: ProjectLanguage;
+  bitacoraLanguage?: ProjectLanguage;
   agents?: AgentId[];
   skills?: string[];
   agentProfiles?: string[];
@@ -28,6 +29,10 @@ function readConfiguredState(targetPath: string): {
     const parsed = JSON.parse(raw) as Partial<GrooveSkillsConfig> & { version?: string | number };
     const language =
       typeof parsed.language === "string" ? (parsed.language as ProjectLanguage) : undefined;
+    const bitacoraLanguage =
+      typeof parsed.bitacoraLanguage === "string"
+        ? (parsed.bitacoraLanguage as ProjectLanguage)
+        : undefined;
     const agents = Array.isArray(parsed.agents) ? (parsed.agents as AgentId[]) : undefined;
     const skills = Array.isArray(parsed.skills) ? (parsed.skills as string[]) : undefined;
     const agentProfiles = Array.isArray(parsed.agentProfiles)
@@ -47,6 +52,7 @@ function readConfiguredState(targetPath: string): {
 
     return {
       language,
+      bitacoraLanguage,
       agents,
       skills,
       agentProfiles,
@@ -154,6 +160,7 @@ export function detectProjectContext(targetPath: string): ProjectContext {
     packageJsonExists: exists,
     harnessExists,
     configuredLanguage: configuredState.language,
+    configuredBitacoraLanguage: configuredState.bitacoraLanguage,
     configuredSkills: configuredState.skills,
     configuredAgentProfiles: configuredState.agentProfiles,
     configuredAgents: configuredState.agents,

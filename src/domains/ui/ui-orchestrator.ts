@@ -7,6 +7,7 @@ import { mergeProfileSkills } from "@/domains/registry/merge-profile-skills";
 import { promptAgents } from "@/domains/ui/prompt-agents";
 import { promptConfirmUninstall } from "@/domains/ui/prompt-confirm-uninstall";
 import {
+  resolveBitacoraLanguageSelection,
   resolveLanguageSelection,
   resolveOverwriteConfirmation,
 } from "@/domains/ui/ui-resolvers";
@@ -129,6 +130,11 @@ export async function runInteractiveUi(
     forceOnboarding
   );
 
+  const selectedBitacoraLanguage = await resolveBitacoraLanguageSelection(
+    selectedLanguage,
+    context.configuredBitacoraLanguage
+  );
+
   const forceOverwrite = await resolveOverwriteConfirmation(
     context.targetPath,
     selectedSkillIds,
@@ -147,6 +153,7 @@ export async function runInteractiveUi(
       enableHarness: true,
       detectedDependencies: context.detectedDependencies,
       language: selectedLanguage,
+      bitacoraLanguage: selectedBitacoraLanguage,
       forceOnboarding,
       skillsToRemove,
       selectedAgentProfileIds,

@@ -20,13 +20,25 @@ export async function runHarnessVersionAndBitacoraTests(): Promise<void> {
   const resolvedVersion = resolveGrooveSkillsVersion();
   strictEqual(typeof resolvedVersion, "string");
   ok(resolvedVersion.length > 0, "Resolved version should not be empty");
-  strictEqual(resolvedVersion, "1.29.0", "Version should match bumped package.json");
+  strictEqual(resolvedVersion, "1.30.0", "Version should match bumped package.json");
 
-  // 2. buildAgentHarnessBlock contains version and <= 10 compaction rule
-  const harnessBlock = buildAgentHarnessBlock("es", "1.27.1");
+  // 2. buildAgentHarnessBlock contains version, <= 10 compaction rule, English-First, and Concise Output Protocol
+  const harnessBlock = buildAgentHarnessBlock("es", "1.27.1", "en");
   ok(
     harnessBlock.includes("(`v1.27.1`)"),
     "Harness block header must include current semantic version"
+  );
+  ok(
+    harnessBlock.includes("English-First Rule"),
+    "Harness block must include English-First Rule"
+  );
+  ok(
+    harnessBlock.includes("Write all bitacora entries strictly in **English** (`en`)"),
+    "Harness block must include bitacora language directive"
+  );
+  ok(
+    harnessBlock.includes("Concise Output & Artifacts Protocol"),
+    "Harness block must include Concise Output & Artifacts Protocol"
   );
   ok(
     harnessBlock.includes("World-Business-Grade by Default (Zero Tech-Debt Patches)"),
@@ -83,18 +95,34 @@ export async function runHarnessVersionAndBitacoraTests(): Promise<void> {
     strictEqual(legacyReport.updateAvailable, true);
 
     // Overwrite with writeProjectConfig (simulating update)
-    writeProjectConfig(testDirectory, ["best-practices"], ["antigravity"], true, "es");
+    writeProjectConfig(
+      testDirectory,
+      ["best-practices"],
+      ["antigravity"],
+      true,
+      "es",
+      undefined,
+      [],
+      [],
+      [],
+      "en"
+    );
 
     const rawUpdatedConfig = readFileSync(legacyConfigPath, "utf-8");
-    const parsedUpdatedConfig = JSON.parse(rawUpdatedConfig) as { version: string; skills: string[] };
-    strictEqual(parsedUpdatedConfig.version, "1.29.0");
+    const parsedUpdatedConfig = JSON.parse(rawUpdatedConfig) as {
+      version: string;
+      skills: string[];
+      bitacoraLanguage?: string;
+    };
+    strictEqual(parsedUpdatedConfig.version, "1.30.0");
+    strictEqual(parsedUpdatedConfig.bitacoraLanguage, "en");
     ok(parsedUpdatedConfig.skills.includes("best-practices"));
 
     const updatedContext = detectProjectContext(testDirectory);
-    strictEqual(updatedContext.installedVersion, "1.29.0");
+    strictEqual(updatedContext.installedVersion, "1.30.0");
     strictEqual(updatedContext.hasLegacyConfigVersion, false);
 
-    const updatedReport = buildProjectStatusReport(updatedContext, "1.29.0");
+    const updatedReport = buildProjectStatusReport(updatedContext, "1.30.0");
     strictEqual(updatedReport.status, "up-to-date");
     strictEqual(updatedReport.updateAvailable, false);
 
@@ -106,7 +134,7 @@ export async function runHarnessVersionAndBitacoraTests(): Promise<void> {
       forceOverwrite: true,
       enableHarness: true,
     });
-    strictEqual(installResult.installedVersion, "1.29.0");
+    strictEqual(installResult.installedVersion, "1.30.0");
 
     // Verify .grooveskills/VERSIONS.md was created during installSkills
     const versionsFilePath = join(testDirectory, ".grooveskills", "VERSIONS.md");

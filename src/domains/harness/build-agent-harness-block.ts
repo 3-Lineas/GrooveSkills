@@ -4,9 +4,11 @@ import { resolveGrooveSkillsVersion } from "@/domains/harness/resolve-grooveskil
 
 export function buildAgentHarnessBlock(
   language: ProjectLanguage = "es",
-  version: string = resolveGrooveSkillsVersion()
+  version: string = resolveGrooveSkillsVersion(),
+  bitacoraLanguage: ProjectLanguage = language
 ): string {
   const languageConfig = SUPPORTED_LANGUAGES[language];
+  const bitacoraLanguageConfig = SUPPORTED_LANGUAGES[bitacoraLanguage];
 
   return `<!-- grooveskills:harness:start -->
 # GrooveSkills Harness — Agent Rules & Memory
@@ -37,12 +39,14 @@ YYYY-MM-DD
 \`\`\`
 - **Storage**: One file per month located at \`.grooveskills/bitacora/YYYY-MM.md\` (e.g. \`.grooveskills/bitacora/2026-11.md\`).
 - **Order**: Reverse chronological (most recent day at the top of the file).
+- **Language**: Write all bitacora entries strictly in **${bitacoraLanguageConfig.nativeName}** (\`${bitacoraLanguage}\`).
 - **Update Frequency**: Update on every agent interaction that delivers progress (code changes, fixes, specs, or audits).
 - **Max 10 Items per Day (Compaction Rule)**: Each date section (\`YYYY-MM-DD\`) MUST NOT exceed **10 list items** (flat \`- ...\` bullets only, zero nested sub-bullets). If adding progress would exceed 10 items for a day, rewrite and compact/merge related bullets into concise high-level summaries so the day stays at **<= 10 items** without losing key outcomes. Do NOT link or reference internal task files.
 
-## 4. User Communication Language (${languageConfig.nativeName})
-- **Language**: \`${language}\` (${languageConfig.nativeName}).
-- **Requirement**: ${languageConfig.instruction}
+## 4. Language Policy (English-First & User Communication)
+- **English-First Rule**: Write ALL technical artifacts, code, comments, plans, walkthroughs, task files, ADRs, and internal docs strictly in **English** to minimize token consumption.
+- **Exceptions**: Only user-facing messages/copy and the daily bitacora (\`${bitacoraLanguage}\`) may use another language.
+- **User Language**: \`${language}\` (${languageConfig.nativeName}). ${languageConfig.instruction}
 
 ## 5. Memory Locations
 - Architecture context: \`.grooveskills/memory/context.md\`
@@ -57,5 +61,18 @@ YYYY-MM-DD
 - **Domain within Technical Layers**: Organize by \`{domain}\` subfolders inside each technical layer (\`src/actions/{domain}/\`, \`src/routes/{domain}/\`, \`src/dtos/{domain}/\`, \`src/types/{domain}/\`, \`src/errors/{domain}/\`). Never create root \`src/domains/\` or \`src/controllers/\` folders.
 - **Hono Route Architecture**: Endpoints live in \`src/routes/{domain}/{action}.route.ts\` and delegate to atomic Actions (direct call for 1 single-read action, or via \`Pipeline\` for multi-step flows). Subfolders like \`src/routes/{surface}/{domain}/\` are only allowed if serving 2+ distinct surfaces (e.g. \`web\` and \`mobile\`).
 - **World-Business-Grade by Default (Zero Tech-Debt Patches)**: Every task MUST be delivered to production enterprise standards (strict security boundaries, clean root-cause fixes, updated tests/callers, zero workarounds). NEVER introduce permissive fallbacks, optional auth bypasses, silent shims, or dual insecure code paths "to avoid breaking existing tests or legacy clients." If enforcing the clean standard impacts callers or tests, update them cleanly—or stop and ask the user before scoping down. A reduced scope or temporary bridge is ONLY permitted when explicitly defined and approved by the user.
+
+## 7. Concise Output & Artifacts Protocol
+- **General Rules**: Be strictly concise. No greetings, filler, meta-commentary, or restating the prompt. Use bullet points over paragraphs. Omit sections that have nothing relevant to report. Write all plans, walkthroughs, and code comments in English.
+- **Implementation Plan Template** (<150 words unless multi-service):
+  - \`### Goal\` (1 sentence describing the target state)
+  - \`### Changes\` (\`- \`[path/to/file]\`: [1-line edit/addition]\` / \`[Create — purpose]\`)
+  - \`### Verification\` (\`- \`[exact test/build/typecheck command]\`\`)
+  - \`### Risks / Open Questions\` *(omit if none)*
+- **Walkthrough Template** (<100 words, no full files or long diffs):
+  - \`### Summary\` (1-2 bullets summarizing what was implemented/fixed)
+  - \`### Modified Files\` (\`- \`[path/to/file]\`: [Brief delta]\`)
+  - \`### Verification\` (\`- \`[command]\`: PASS / FAIL\`)
+  - \`### Next Steps / Caveats\` *(omit if none)*
 <!-- grooveskills:harness:end -->`;
 }

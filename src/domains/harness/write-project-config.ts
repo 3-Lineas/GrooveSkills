@@ -12,6 +12,7 @@ interface ParsedConfigState {
   agentProfiles: string[];
   harness: boolean;
   language?: ProjectLanguage;
+  bitacoraLanguage?: ProjectLanguage;
 }
 
 function readExistingConfig(configPath: string): ParsedConfigState {
@@ -36,6 +37,10 @@ function readExistingConfig(configPath: string): ParsedConfigState {
       agentProfiles: Array.isArray(parsed.agentProfiles) ? parsed.agentProfiles : [],
       harness: typeof parsed.harness === "boolean" ? parsed.harness : false,
       language: typeof parsed.language === "string" ? (parsed.language as ProjectLanguage) : undefined,
+      bitacoraLanguage:
+        typeof parsed.bitacoraLanguage === "string"
+          ? (parsed.bitacoraLanguage as ProjectLanguage)
+          : undefined,
     };
   } catch {
     return fallback;
@@ -51,7 +56,8 @@ export function writeProjectConfig(
   transaction?: InstallTransaction,
   skillsToRemove: string[] = [],
   newAgentProfiles: string[] = [],
-  agentProfilesToRemove: string[] = []
+  agentProfilesToRemove: string[] = [],
+  bitacoraLanguage?: ProjectLanguage
 ): string {
   const configPath = getProjectConfigPath(targetPath);
   if (transaction) {
@@ -70,12 +76,16 @@ export function writeProjectConfig(
     new Set([...existing.agentProfiles, ...newAgentProfiles])
   ).filter((profileId) => !profileRemovalSet.has(profileId));
   const resolvedLanguage = language ?? existing.language ?? "es";
+  const resolvedBitacoraLanguage =
+    bitacoraLanguage ?? existing.bitacoraLanguage ?? resolvedLanguage;
   const isHarnessActive = existing.harness || harnessEnabled;
 
   const config: GrooveSkillsConfig = {
     version: resolveGrooveSkillsVersion(),
     harness: isHarnessActive,
-    ...(isHarnessActive ? { language: resolvedLanguage } : {}),
+    ...(isHarnessActive
+      ? { language: resolvedLanguage, bitacoraLanguage: resolvedBitacoraLanguage }
+      : {}),
     agents: mergedAgents,
     skills: mergedSkills,
     ...(mergedAgentProfiles.length > 0 ? { agentProfiles: mergedAgentProfiles } : {}),

@@ -12,6 +12,7 @@ export interface ProjectContext {
   packageJsonExists: boolean;
   harnessExists: boolean;
   configuredLanguage?: ProjectLanguage;
+  configuredBitacoraLanguage?: ProjectLanguage;
   configuredSkills?: string[];
   configuredAgentProfiles?: string[];
   configuredAgents?: AgentId[];

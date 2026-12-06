@@ -10,6 +10,7 @@ export interface InstallOptions {
   enableHarness?: boolean;
   detectedDependencies?: string[];
   language?: ProjectLanguage;
+  bitacoraLanguage?: ProjectLanguage;
   forceOnboarding?: boolean;
   skillsToRemove?: string[];
   selectedAgentProfileIds?: string[];
@@ -22,6 +23,7 @@ export interface InstallResult {
   createdFiles: string[];
   harnessInitialized: boolean;
   language?: ProjectLanguage;
+  bitacoraLanguage?: ProjectLanguage;
   replacedFiles?: ReplacedFileNotice[];
   removedSkills?: string[];
   installedAgentProfiles?: string[];

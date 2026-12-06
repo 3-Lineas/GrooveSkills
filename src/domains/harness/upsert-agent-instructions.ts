@@ -23,13 +23,14 @@ function writeWithTransaction(
 function applyHarnessBlock(
   filePath: string,
   language: ProjectLanguage = "es",
-  transaction?: InstallTransaction
+  transaction?: InstallTransaction,
+  bitacoraLanguage?: ProjectLanguage
 ): void {
   if (transaction) {
     transaction.recordBeforeWrite(filePath);
   }
 
-  const block = buildAgentHarnessBlock(language);
+  const block = buildAgentHarnessBlock(language, undefined, bitacoraLanguage);
 
   if (!existsSync(filePath)) {
     writeWithTransaction(filePath, `${block}\n`, transaction);
@@ -53,17 +54,18 @@ export function upsertAgentInstructions(
   targetPath: string,
   selectedAgents: AgentId[],
   language: ProjectLanguage = "es",
-  transaction?: InstallTransaction
+  transaction?: InstallTransaction,
+  bitacoraLanguage?: ProjectLanguage
 ): string[] {
   const updatedFiles: string[] = [];
 
   const agentsMdPath = join(targetPath, "AGENTS.md");
-  applyHarnessBlock(agentsMdPath, language, transaction);
+  applyHarnessBlock(agentsMdPath, language, transaction, bitacoraLanguage);
   updatedFiles.push(agentsMdPath);
 
   if (selectedAgents.includes("claude")) {
     const claudeMdPath = join(targetPath, "CLAUDE.md");
-    applyHarnessBlock(claudeMdPath, language, transaction);
+    applyHarnessBlock(claudeMdPath, language, transaction, bitacoraLanguage);
     updatedFiles.push(claudeMdPath);
   }
 

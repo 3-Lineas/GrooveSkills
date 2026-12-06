@@ -143,6 +143,9 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.30.0**:
+  - **English-First Policy & Concise Output Protocol**: Enforced English-only technical artifacts, code, plans, walkthroughs, and internal docs (exceptions: user communication and daily bitacora), plus the Concise Output & Artifacts Protocol in `AGENTS.md`/`CLAUDE.md`.
+  - **Dual Language Selection (User + Bitacora)**: Added `bitacoraLanguage` prompt on install/update (user language vs English, auto-skipped if user language is `en`), persisted in `.grooveskills/config.json`.
 - **v1.29.0**:
   - **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo Router, TypeScript, Valibot, plus optional recommended NativeWind, Zustand, and `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod, GoRouter, optional recommended Flutter UI, and explicit custom color palette without Material tonal shaders) with automatic stack detection.
 - **v1.28.4**:
@@ -153,9 +156,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
 - **v1.27.0**:
   - **Modern Web Guidance (`modern-web-guidance`)**: Added Google Chrome's `modern-web-guidance` skill under `Frameworks & UI` combining the live `pnpx modern-web-guidance@latest` catalog (200+ Baseline-verified HTML, CSS, CWV, and client JS guides) with 2 offline local references (`modern-web-primitives-and-baseline.md`, `grooveskills-web-adaptation.md`) enforcing zero `as any`, SSR guards, and `useId()`.
   - **Web Auto-Detection & Cross-References**: Auto-suggests `modern-web-guidance` for web frontend dependencies (`react`, `next`, `vinext`, `vue`, `svelte`, `astro`, `tailwindcss`, `vite`) and adds concise cross-references in `frontend-design` and `react-core`.
-- **v1.26.0**:
-  - **Dart & Flutter Skills Suite (`dart-clean`, `dart-testing`, `flutter-architecture`, `flutter-ui-layout`)**: Added 4 cohesive skills with deep `references/` consolidating Google's official `dart-lang/skills` and `flutter/agent-plugins` patterns with GrooveSkills rules: strict `dart analyze`, `sealed` ADTs, `extension type const`, Primary Constructors, `package:checks`, Riverpod (`Notifier`/`AsyncNotifier`) with pure atomic Actions, `go_router`, `l10n`, adaptive layouts, and WCAG `Semantics`.
-  - **Dart & Flutter Stack Detection & Onboarding**: Added auto-detection for `pubspec.yaml` (`dart` and `flutter`), `lib/` source directories, and `dart` / `flutter` CLI commands.
 
 ---
 

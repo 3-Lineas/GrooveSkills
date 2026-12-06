@@ -42,6 +42,7 @@ export function installHarness(options: HarnessInstallOptions): HarnessInstallRe
   const tasksDir = getProjectTasksDir(options.targetPath);
   const bitacoraDir = getProjectBitacoraDir(options.targetPath);
   const language = options.language ?? "es";
+  const bitacoraLanguage = options.bitacoraLanguage ?? language;
   const forceOnboarding = Boolean(options.forceOnboarding);
   const transaction = options.transaction;
 
@@ -105,7 +106,8 @@ export function installHarness(options: HarnessInstallOptions): HarnessInstallRe
     options.targetPath,
     options.selectedAgents,
     language,
-    transaction
+    transaction,
+    bitacoraLanguage
   );
   createdFiles.push(...instructions);
 

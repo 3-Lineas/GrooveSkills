@@ -108,6 +108,7 @@ export async function installSkills(options: InstallOptions): Promise<InstallRes
       selectedSkillIds: skillsToInstall,
       detectedDependencies: options.detectedDependencies || [],
       language: options.language,
+      bitacoraLanguage: options.bitacoraLanguage,
       forceOnboarding: options.forceOnboarding,
       transaction,
     });
@@ -166,7 +167,8 @@ export async function installSkills(options: InstallOptions): Promise<InstallRes
       transaction,
       skillsToRemove,
       agentProfilesToInstall,
-      agentProfilesToRemove
+      agentProfilesToRemove,
+      options.bitacoraLanguage
     );
     createdFiles.push(configPath);
 
@@ -176,6 +178,7 @@ export async function installSkills(options: InstallOptions): Promise<InstallRes
       createdFiles,
       harnessInitialized: harnessResult.onboardingInitialized,
       language: options.language,
+      bitacoraLanguage: options.bitacoraLanguage,
       replacedFiles: transaction.getReplacedFiles(),
       removedSkills: skillsToRemove,
       installedAgentProfiles: agentProfilesToInstall,

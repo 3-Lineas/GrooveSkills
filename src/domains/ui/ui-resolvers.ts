@@ -1,5 +1,6 @@
 import * as prompts from "@clack/prompts";
 import { promptLanguage } from "@/domains/ui/prompt-language";
+import { promptBitacoraLanguage } from "@/domains/ui/prompt-bitacora-language";
 import { promptConfirmOverwrite } from "@/domains/ui/prompt-confirm-overwrite";
 import { verifySkillExists } from "@/domains/installer/verify-skill-exists";
 import { SKILL_CATALOG } from "@/domains/registry/skill-catalog";
@@ -7,14 +8,10 @@ import type { AgentId } from "@/types/agent.types";
 import type { ProjectLanguage } from "@/types/harness.types";
 
 export async function resolveLanguageSelection(
-  harnessExists: boolean,
+  _harnessExists: boolean,
   configuredLanguage?: ProjectLanguage,
-  forceOnboarding?: boolean
+  _forceOnboarding?: boolean
 ): Promise<ProjectLanguage> {
-  if (harnessExists && !forceOnboarding) {
-    return configuredLanguage ?? "es";
-  }
-
   const languageSelection = await promptLanguage(configuredLanguage ?? "es");
   if (prompts.isCancel(languageSelection)) {
     prompts.cancel("Installation cancelled. Have a wonderful day!");
@@ -22,6 +19,26 @@ export async function resolveLanguageSelection(
   }
 
   return languageSelection as ProjectLanguage;
+}
+
+export async function resolveBitacoraLanguageSelection(
+  userLanguage: ProjectLanguage,
+  configuredBitacoraLanguage?: ProjectLanguage
+): Promise<ProjectLanguage> {
+  if (userLanguage === "en") {
+    return "en";
+  }
+
+  const bitacoraSelection = await promptBitacoraLanguage(
+    userLanguage,
+    configuredBitacoraLanguage
+  );
+  if (prompts.isCancel(bitacoraSelection)) {
+    prompts.cancel("Installation cancelled. Have a wonderful day!");
+    process.exit(0);
+  }
+
+  return bitacoraSelection as ProjectLanguage;
 }
 
 export async function resolveOverwriteConfirmation(
