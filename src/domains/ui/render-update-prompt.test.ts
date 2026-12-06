@@ -1,6 +1,9 @@
 import assert from "node:assert";
 import { formatUpdatePrompt } from "@/domains/ui/render-update-prompt";
-import { SUPPORTED_LANGUAGES } from "@/domains/harness/harness-languages";
+import {
+  ENGLISH_UPDATE_PROMPT,
+  ENGLISH_UPDATE_PROMPT_TITLE,
+} from "@/domains/harness/harness-languages";
 import { buildVersionsTemplate } from "@/domains/harness/build-versions-template";
 import type { ProjectLanguage } from "@/types/harness.types";
 
@@ -15,11 +18,10 @@ export function runUpdatePromptRenderTests(): void {
   const languages: ProjectLanguage[] = ["es", "en", "pt", "it", "fr"];
 
   for (const lang of languages) {
-    const languageConfig = SUPPORTED_LANGUAGES[lang];
     const rendered = formatUpdatePrompt(lang);
 
-    assert.strictEqual(rendered.title, languageConfig.updatePromptTitle);
-    assert.strictEqual(rendered.prompt, languageConfig.updatePrompt);
+    assert.strictEqual(rendered.title, ENGLISH_UPDATE_PROMPT_TITLE);
+    assert.strictEqual(rendered.prompt, ENGLISH_UPDATE_PROMPT);
 
     // Verify prompt explicitly orders reading .grooveskills/VERSIONS.md
     assert.ok(
@@ -68,7 +70,7 @@ export function runUpdatePromptRenderTests(): void {
 
     // Line 5 is the prompt text: must be clean without vertical bars
     const promptLine = lines[5] ?? "";
-    assert.strictEqual(promptLine, languageConfig.updatePrompt, "Prompt line must match languageConfig.updatePrompt exactly");
+    assert.strictEqual(promptLine, ENGLISH_UPDATE_PROMPT, "Prompt line must match ENGLISH_UPDATE_PROMPT exactly");
     assert.strictEqual(promptLine.includes("│"), false, "Prompt line must not contain vertical borders");
     assert.strictEqual(promptLine.includes("├"), false, "Prompt line must not contain divider lines");
 

@@ -1,5 +1,8 @@
 import picocolors from "picocolors";
-import { SUPPORTED_LANGUAGES } from "@/domains/harness/harness-languages";
+import {
+  ENGLISH_UPDATE_PROMPT,
+  ENGLISH_UPDATE_PROMPT_TITLE,
+} from "@/domains/harness/harness-languages";
 import { getTerminalWidth } from "@/domains/ui/terminal-layout";
 import type { ProjectLanguage } from "@/types/harness.types";
 
@@ -10,11 +13,10 @@ export interface UpdatePromptRender {
 }
 
 export function formatUpdatePrompt(
-  language: ProjectLanguage = "es"
+  _language: ProjectLanguage = "en"
 ): UpdatePromptRender {
-  const languageConfig = SUPPORTED_LANGUAGES[language] ?? SUPPORTED_LANGUAGES.es;
-  const title = languageConfig.updatePromptTitle;
-  const prompt = languageConfig.updatePrompt;
+  const title = ENGLISH_UPDATE_PROMPT_TITLE;
+  const prompt = ENGLISH_UPDATE_PROMPT;
 
   const boxWidth = Math.max(getTerminalWidth(80) - 4, 50);
   const contentWidth = boxWidth - 4;

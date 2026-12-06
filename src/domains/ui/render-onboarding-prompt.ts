@@ -1,5 +1,8 @@
 import picocolors from "picocolors";
-import { SUPPORTED_LANGUAGES } from "@/domains/harness/harness-languages";
+import {
+  ENGLISH_ONBOARDING_PROMPT,
+  ENGLISH_ONBOARDING_PROMPT_TITLE,
+} from "@/domains/harness/harness-languages";
 import { getTerminalWidth } from "@/domains/ui/terminal-layout";
 import type { ProjectLanguage } from "@/types/harness.types";
 
@@ -10,11 +13,10 @@ export interface OnboardingPromptRender {
 }
 
 export function formatOnboardingPrompt(
-  language: ProjectLanguage = "es"
+  _language: ProjectLanguage = "en"
 ): OnboardingPromptRender {
-  const languageConfig = SUPPORTED_LANGUAGES[language] ?? SUPPORTED_LANGUAGES.es;
-  const title = languageConfig.onboardingPromptTitle;
-  const prompt = languageConfig.onboardingPrompt;
+  const title = ENGLISH_ONBOARDING_PROMPT_TITLE;
+  const prompt = ENGLISH_ONBOARDING_PROMPT;
 
   const boxWidth = Math.max(getTerminalWidth(80) - 4, 50);
   const contentWidth = boxWidth - 4;

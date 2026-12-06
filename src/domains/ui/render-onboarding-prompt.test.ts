@@ -1,6 +1,9 @@
 import assert from "node:assert";
 import { formatOnboardingPrompt } from "./render-onboarding-prompt";
-import { SUPPORTED_LANGUAGES } from "@/domains/harness/harness-languages";
+import {
+  ENGLISH_ONBOARDING_PROMPT,
+  ENGLISH_ONBOARDING_PROMPT_TITLE,
+} from "@/domains/harness/harness-languages";
 import { buildOnboardingTaskTemplate } from "@/domains/harness/harness-templates";
 import type { ProjectLanguage } from "@/types/harness.types";
 
@@ -15,11 +18,10 @@ export function runOnboardingPromptRenderTests(): void {
   const languages: ProjectLanguage[] = ["es", "en", "pt", "it", "fr"];
 
   for (const lang of languages) {
-    const languageConfig = SUPPORTED_LANGUAGES[lang];
     const rendered = formatOnboardingPrompt(lang);
 
-    assert.strictEqual(rendered.title, languageConfig.onboardingPromptTitle);
-    assert.strictEqual(rendered.prompt, languageConfig.onboardingPrompt);
+    assert.strictEqual(rendered.title, ENGLISH_ONBOARDING_PROMPT_TITLE);
+    assert.strictEqual(rendered.prompt, ENGLISH_ONBOARDING_PROMPT);
 
     // Verify prompt does NOT contain ambiguous phrases that triggered eager implementation or roadmap questions
     const forbiddenPhrases = [
@@ -70,7 +72,7 @@ export function runOnboardingPromptRenderTests(): void {
 
     // Line 5 is the prompt text: must be clean without vertical bars
     const promptLine = lines[5] ?? "";
-    assert.strictEqual(promptLine, languageConfig.onboardingPrompt, "Prompt line must match languageConfig.onboardingPrompt exactly");
+    assert.strictEqual(promptLine, ENGLISH_ONBOARDING_PROMPT, "Prompt line must match ENGLISH_ONBOARDING_PROMPT exactly");
     assert.strictEqual(promptLine.includes("│"), false, "Prompt line must not contain vertical borders");
     assert.strictEqual(promptLine.includes("├"), false, "Prompt line must not contain divider lines");
     assert.strictEqual(promptLine, promptLine.trimEnd(), "Prompt line must have no trailing padding");

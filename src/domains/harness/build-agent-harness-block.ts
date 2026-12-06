@@ -43,10 +43,10 @@ YYYY-MM-DD
 - **Update Frequency**: Update on every agent interaction that delivers progress (code changes, fixes, specs, or audits).
 - **Max 10 Items per Day (Compaction Rule)**: Each date section (\`YYYY-MM-DD\`) MUST NOT exceed **10 list items** (flat \`- ...\` bullets only, zero nested sub-bullets). If adding progress would exceed 10 items for a day, rewrite and compact/merge related bullets into concise high-level summaries so the day stays at **<= 10 items** without losing key outcomes. Do NOT link or reference internal task files.
 
-## 4. Language Policy (English-First & User Communication)
-- **English-First Rule**: Write ALL technical artifacts, code, comments, plans, walkthroughs, task files, ADRs, and internal docs strictly in **English** to minimize token consumption.
-- **Exceptions**: Only user-facing messages/copy and the daily bitacora (\`${bitacoraLanguage}\`) may use another language.
-- **User Language**: \`${language}\` (${languageConfig.nativeName}). ${languageConfig.instruction}
+## 4. Language Policy (English-First & Project UI Copy)
+- **English-First Rule**: Write ALL agent replies in chat, technical artifacts, code, comments, plans, walkthroughs, task files, ADRs, and internal docs strictly in **English** (unless the user explicitly requests another language for a specific reply).
+- **Exceptions**: Only end-user-facing UI copy in the project code (messages, form validations, errors, CTAs, notifications) and the daily bitacora (\`${bitacoraLanguage}\`) may use another language.
+- **Project UI Copy Language**: \`${language}\` (${languageConfig.nativeName}). ${languageConfig.instruction}
 
 ## 5. Memory Locations
 - Architecture context: \`.grooveskills/memory/context.md\`
