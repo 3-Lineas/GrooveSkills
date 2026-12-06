@@ -5,6 +5,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.30.1]
+- **Strict English & Concise Agent Responses**: Enforced that all agent chat replies must be in English and concise (exceptions: end-user UI copy in project code and daily bitacora), and removed non-English onboarding/update prompts.
+
+---
+
 ## [v1.30.0]
 - **English-First Policy & Concise Output Protocol**: Enforced English-only technical artifacts, code, plans, walkthroughs, and internal docs (exceptions: user communication and daily bitacora), plus the Concise Output & Artifacts Protocol in \`AGENTS.md\`/\`CLAUDE.md\`.
 - **Dual Language Selection (User + Bitacora)**: Added \`bitacoraLanguage\` prompt on install/update (user language vs English, auto-skipped if user language is \`en\`), persisted in \`.grooveskills/config.json\`.
@@ -13,6 +18,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ## [v1.29.0]
 - **Mobile Agent Profiles (\`React-Native\`, \`Flutter\`)**: Added \`react-native\` (Expo Router, TypeScript, Valibot, optional NativeWind, Zustand & \`@3lineas/groovepack\`) and \`flutter\` (Dart 3.x, Riverpod, GoRouter, optional Flutter UI & explicit custom color palette without Material shaders) to \`AGENT_PROFILE_CATALOG\` with automatic stack detection.
+
+---
+
+## [v1.30.1]
+- **Strict English & Concise Agent Responses**: Enforced that all agent chat replies must be in English and concise (exceptions: end-user UI copy in project code and daily bitacora), and removed non-English onboarding/update prompts.
 
 ---
 

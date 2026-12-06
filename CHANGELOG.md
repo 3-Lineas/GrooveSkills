@@ -4,12 +4,16 @@ All notable changes to `@3lineas/grooveskills` are documented in this file.
 
 For project-level version notes installed in your repository, see `.grooveskills/VERSIONS.md`.
 
+- **v1.30.1**:
+  - **Strict English & Concise Agent Responses**: Enforced that all agent chat replies must be in English and concise (exceptions: end-user UI copy in project code and daily bitacora), and removed non-English onboarding/update prompts.
 - **v1.30.0**:
   - **English-First Policy & Concise Output Protocol**: Enforced English-only technical artifacts, code, plans, walkthroughs, and internal docs (exceptions: user communication and daily bitacora), plus the Concise Output & Artifacts Protocol in `AGENTS.md`/`CLAUDE.md`.
   - **Dual Language Selection (User + Bitacora)**: Added `bitacoraLanguage` prompt on install/update (user language vs English, auto-skipped if user language is `en`), persisted in `.grooveskills/config.json`.
 - **v1.29.0**:
   - **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo Router, TypeScript, Valibot, plus optional recommended NativeWind, Zustand, and `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod, GoRouter, optional recommended Flutter UI, and explicit custom color palette prohibiting `ColorScheme.fromSeed` / Material tonal shaders).
   - **Mobile Auto-Detection & Catalog**: Registered `react-native` and `flutter` in `AGENT_PROFILE_CATALOG` with automatic detection in `detectProjectContext` for `react-native`/`expo` (`package.json`) and `flutter` (`pubspec.yaml`).
+- **v1.30.1**:
+  - **Strict English & Concise Agent Responses**: Enforced that all agent chat replies must be in English and concise (exceptions: end-user UI copy in project code and daily bitacora), and removed non-English onboarding/update prompts.
 - **v1.30.0**:
   - **English-First Policy & Concise Output Protocol**: Enforced English-only technical artifacts, code, plans, walkthroughs, and internal docs (exceptions: user communication and daily bitacora), plus the Concise Output & Artifacts Protocol in `AGENTS.md`/`CLAUDE.md`.
   - **Dual Language Selection (User + Bitacora)**: Added `bitacoraLanguage` prompt on install/update (user language vs English, auto-skipped if user language is `en`), persisted in `.grooveskills/config.json`.

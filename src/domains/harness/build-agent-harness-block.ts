@@ -44,7 +44,7 @@ YYYY-MM-DD
 - **Max 10 Items per Day (Compaction Rule)**: Each date section (\`YYYY-MM-DD\`) MUST NOT exceed **10 list items** (flat \`- ...\` bullets only, zero nested sub-bullets). If adding progress would exceed 10 items for a day, rewrite and compact/merge related bullets into concise high-level summaries so the day stays at **<= 10 items** without losing key outcomes. Do NOT link or reference internal task files.
 
 ## 4. Language Policy (English-First & Project UI Copy)
-- **English-First Rule**: Write ALL agent replies in chat, technical artifacts, code, comments, plans, walkthroughs, task files, ADRs, and internal docs strictly in **English** (unless the user explicitly requests another language for a specific reply).
+- **English-First & Concise Rule**: ALL agent responses in chat MUST be written strictly in **English** and be **concise** (unless the user explicitly requests another language for a specific reply). Write all technical artifacts, code, comments, plans, walkthroughs, task files, ADRs, and internal docs strictly in **English**.
 - **Exceptions**: Only end-user-facing UI copy in the project code (messages, form validations, errors, CTAs, notifications) and the daily bitacora (\`${bitacoraLanguage}\`) may use another language.
 - **Project UI Copy Language**: \`${language}\` (${languageConfig.nativeName}). ${languageConfig.instruction}
 
@@ -63,7 +63,7 @@ YYYY-MM-DD
 - **World-Business-Grade by Default (Zero Tech-Debt Patches)**: Every task MUST be delivered to production enterprise standards (strict security boundaries, clean root-cause fixes, updated tests/callers, zero workarounds). NEVER introduce permissive fallbacks, optional auth bypasses, silent shims, or dual insecure code paths "to avoid breaking existing tests or legacy clients." If enforcing the clean standard impacts callers or tests, update them cleanly—or stop and ask the user before scoping down. A reduced scope or temporary bridge is ONLY permitted when explicitly defined and approved by the user.
 
 ## 7. Concise Output & Artifacts Protocol
-- **General Rules**: Be strictly concise. No greetings, filler, meta-commentary, or restating the prompt. Use bullet points over paragraphs. Omit sections that have nothing relevant to report. Write all plans, walkthroughs, and code comments in English.
+- **General Rules**: All agent responses must be strictly in English and concise. No greetings, filler, meta-commentary, or restating the prompt. Use bullet points over paragraphs. Omit sections that have nothing relevant to report. Write all plans, walkthroughs, and code comments in English.
 - **Implementation Plan Template** (<150 words unless multi-service):
   - \`### Goal\` (1 sentence describing the target state)
   - \`### Changes\` (\`- \`[path/to/file]\`: [1-line edit/addition]\` / \`[Create — purpose]\`)
