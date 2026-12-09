@@ -143,6 +143,8 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.31.1**:
+  - **Preselect New Suggested Skills on Existing Projects**: Updated `promptSkills` to merge `installedSkillIds` and `suggestedSkillIds` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
 - **v1.31.0**:
   - **First-Principles Engineering Skill (`first-principles-engineering`)**: Added a new `Core & Methodology` skill (auto-selected by default and included in all agent profiles) with 4 modular playbooks: extreme performance redesigns (100x), radical codebase simplification, bug-history property-based testing, and implicit invariant proofs/counterexamples.
 - **v1.30.1**:
@@ -152,8 +154,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
   - **Dual Language Selection (User + Bitacora)**: Added `bitacoraLanguage` prompt on install/update (user language vs English, auto-skipped if user language is `en`), persisted in `.grooveskills/config.json`.
 - **v1.29.0**:
   - **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo Router, TypeScript, Valibot, plus optional recommended NativeWind, Zustand, and `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod, GoRouter, optional recommended Flutter UI, and explicit custom color palette without Material tonal shaders) with automatic stack detection.
-- **v1.28.4**:
-  - **Optional Agent Skip (`None`) & Release Changelog**: Added explicit `None (skip specialized agent profiles)` option in `promptAgentProfiles`, moved full release history to `CHANGELOG.md`, and trimmed `Recent Release Highlights` to the latest 5 releases.
 
 ---
 

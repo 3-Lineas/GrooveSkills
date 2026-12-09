@@ -5,6 +5,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.31.1]
+- **Preselect New Suggested Skills on Existing Projects**: Updated \`promptSkills\` to merge \`installedSkillIds\` and \`suggestedSkillIds\` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
+
+---
+
 ## [v1.31.0]
 - **First-Principles Engineering Skill (\`first-principles-engineering\`)**: Added a new \`Core & Methodology\` skill (auto-selected by default and included in all agent profiles) with 4 modular playbooks: extreme performance redesigns (100x), radical codebase simplification, bug-history property-based testing, and implicit invariant proofs/counterexamples.
 
@@ -23,6 +28,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ## [v1.29.0]
 - **Mobile Agent Profiles (\`React-Native\`, \`Flutter\`)**: Added \`react-native\` (Expo Router, TypeScript, Valibot, optional NativeWind, Zustand & \`@3lineas/groovepack\`) and \`flutter\` (Dart 3.x, Riverpod, GoRouter, optional Flutter UI & explicit custom color palette without Material shaders) to \`AGENT_PROFILE_CATALOG\` with automatic stack detection.
+
+---
+
+## [v1.31.1]
+- **Preselect New Suggested Skills on Existing Projects**: Updated \`promptSkills\` to merge \`installedSkillIds\` and \`suggestedSkillIds\` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
 
 ---
 

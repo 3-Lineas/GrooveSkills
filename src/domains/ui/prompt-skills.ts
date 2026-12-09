@@ -60,7 +60,9 @@ export async function promptSkills(
 ): Promise<string[] | symbol> {
   const selectableSkills = SKILL_CATALOG.filter((skill) => !skill.isCoreHarness);
   const hasInstalledSkills = installedSkillIds.length > 0;
-  const initialValues = hasInstalledSkills ? installedSkillIds : suggestedSkillIds;
+  const initialValues = hasInstalledSkills
+    ? Array.from(new Set([...installedSkillIds, ...suggestedSkillIds]))
+    : suggestedSkillIds;
   const groupedOptions = buildGroupedSkillOptions(
     selectableSkills,
     suggestedSkillIds,
