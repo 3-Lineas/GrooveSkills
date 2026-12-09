@@ -143,6 +143,8 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.31.0**:
+  - **First-Principles Engineering Skill (`first-principles-engineering`)**: Added a new `Core & Methodology` skill (auto-selected by default and included in all agent profiles) with 4 modular playbooks: extreme performance redesigns (100x), radical codebase simplification, bug-history property-based testing, and implicit invariant proofs/counterexamples.
 - **v1.30.1**:
   - **Strict English & Concise Agent Responses**: Enforced that all agent chat replies must be in English and concise (exceptions: end-user UI copy in project code and daily bitacora), and removed non-English onboarding/update prompts.
 - **v1.30.0**:
@@ -152,9 +154,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
   - **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo Router, TypeScript, Valibot, plus optional recommended NativeWind, Zustand, and `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod, GoRouter, optional recommended Flutter UI, and explicit custom color palette without Material tonal shaders) with automatic stack detection.
 - **v1.28.4**:
   - **Optional Agent Skip (`None`) & Release Changelog**: Added explicit `None (skip specialized agent profiles)` option in `promptAgentProfiles`, moved full release history to `CHANGELOG.md`, and trimmed `Recent Release Highlights` to the latest 5 releases.
-- **v1.28.3**:
-  - **Specialized Agent Profiles (`CF-Turbo-Hono-Next`, `CF-Turbo-Hono-React`, `CF-Nextjs`)**: Added installable agent profiles in `agents/` with native Antigravity, Claude Code, and Gemini CLI frontmatter (`mainAgent: true`, `subagent: true`, full `tools:` allowlist, `commandExecutionPolicy: auto`), mandatory `.grooveskills/`-first + Bitacora workflow, 10 Golden Rules, and stack-specific folder architecture.
-  - **Canonical Agent Store, Symlinks & Pre-Selection**: Stored canonical profiles in `.grooveskills/agents/`, linked them via relative symlinks to `.agents/agents/`, `.claude/agents/`, and `.gemini/agents/`, added `--agent-profiles` CLI flag, and placed agent selection before `promptSkills` to auto-preselect recommended stack skills.
 
 ---
 
@@ -174,6 +173,7 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
 | `odd-ai` | **Organic & Outcome-Driven (ODD)** | 7-step ODD protocol for AI agents: authorize, explore, classify, outcome hypotheses, and evidence receipts. | **Default (Universal)** |
 | `best-practices` | **Universal Best Practices** | Multi-language clean code, strict 1 method/function per file, strict typing (zero `any`), guard clauses, and `<200` lines per file. | **Default (Universal)** |
 | `world-class-engineering` | **World-Class Engineering & Zero Tech-Debt** | Enforces world-business-grade root-cause solutions, banning permissive fallbacks, auth bypasses, and silent compatibility hacks. | **Default (Universal)** |
+| `first-principles-engineering` | **First-Principles Engineering** | Disciplined protocols for extreme performance redesigns (100x), radical simplification, bug-history property-based testing, and invariant proofs/counterexamples. | **Default (Universal)** |
 | `ux-writing` | **UX Writing & Microcopy** | Warm, empathetic, conversion-oriented microcopy for validations, CTAs, toasts, and empty states. | **Default (Universal)** |
 | `docs-standards` | **Documentation & ADR Standards** | English documentation rule, relative POSIX links, resilient Mermaid diagrams, ADR lifecycle, and intent docstrings. | **Default (Universal)** |
 | `security-audit` | **Adversarial Security Audit & Trust Boundaries** | 6-phase adversarial audit (Cloudflare), Agent/MCP scanner (NVIDIA SkillSpector), OWASP API BOLA/BOPLA & PoC remediation (Strix). | **Default (Universal)** |

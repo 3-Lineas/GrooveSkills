@@ -10,6 +10,7 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
     recommendedSkills: [
       "best-practices",
       "world-class-engineering",
+      "first-principles-engineering",
       "typescript-clean",
       "valibot-validation",
       "hono",
@@ -34,6 +35,7 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
     recommendedSkills: [
       "best-practices",
       "world-class-engineering",
+      "first-principles-engineering",
       "typescript-clean",
       "valibot-validation",
       "hono",
@@ -60,6 +62,7 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
     recommendedSkills: [
       "best-practices",
       "world-class-engineering",
+      "first-principles-engineering",
       "typescript-clean",
       "valibot-validation",
       "nextjs-architecture",
@@ -82,6 +85,7 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
     recommendedSkills: [
       "best-practices",
       "world-class-engineering",
+      "first-principles-engineering",
       "typescript-clean",
       "valibot-validation",
       "react-core",
@@ -106,6 +110,7 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
     recommendedSkills: [
       "best-practices",
       "world-class-engineering",
+      "first-principles-engineering",
       "dart-clean",
       "dart-testing",
       "flutter-architecture",

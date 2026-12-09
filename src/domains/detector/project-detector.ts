@@ -73,6 +73,7 @@ export function detectProjectContext(targetPath: string): ProjectContext {
     "odd-ai",
     "best-practices",
     "world-class-engineering",
+    "first-principles-engineering",
     "ux-writing",
     "docs-standards",
     "security-audit",

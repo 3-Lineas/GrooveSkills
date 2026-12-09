@@ -35,6 +35,14 @@ export const SKILL_CATALOG: SkillMetadata[] = [
     directoryName: "world-class-engineering",
   },
   {
+    id: "first-principles-engineering",
+    name: "First-Principles Engineering",
+    description: "Disciplined protocols for extreme performance redesigns (100x), radical simplification, bug-history property-based testing, and implicit invariant proofs/counterexamples",
+    category: "Core & Methodology",
+    dependencies: [],
+    directoryName: "first-principles-engineering",
+  },
+  {
     id: "ux-writing",
     name: "UX Writing & Microcopy Standards",
     description: "Persuasive, empathetic, professional bilingual microcopy (ES/EN) for error messages, forms, CTAs, toasts, and empty states",
