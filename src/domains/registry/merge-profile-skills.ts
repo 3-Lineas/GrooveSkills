@@ -26,6 +26,9 @@ export function mergeProfileSkills(
         merged.has("nextjs-architecture")
       ) {
         merged.delete("nextjs-architecture");
+      } else if (skillId === "react-native-architecture") {
+        merged.delete("react-create-page");
+        merged.delete("nextjs-architecture");
       }
       merged.add(skillId);
     }

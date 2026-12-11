@@ -92,12 +92,18 @@ export function detectProjectContext(targetPath: string): ProjectContext {
     ["next", "vinext", "@vinext/cloudflare"].includes(dependencyName)
   );
   const isWails = dependencies.includes("wails");
+  const isNativeOnlyReactNative =
+    (dependencies.includes("react-native") || dependencies.includes("expo")) &&
+    !dependencies.includes("react-dom");
 
   for (const skill of SKILL_CATALOG) {
     if (skill.dependencies.length === 0) {
       continue;
     }
-    if ((isNextOrVinext || isWails) && skill.id === "react-create-page") {
+    if ((isNextOrVinext || isWails || isNativeOnlyReactNative) && skill.id === "react-create-page") {
+      continue;
+    }
+    if (isNativeOnlyReactNative && skill.id === "modern-web-guidance") {
       continue;
     }
     const hasMatch = skill.dependencies.some((dependencyName) =>
@@ -123,6 +129,7 @@ export function detectProjectContext(targetPath: string): ProjectContext {
   const hasReactNative =
     dependencies.includes("react-native") || dependencies.includes("expo");
   const hasFlutter = dependencies.includes("flutter");
+  const hasGpui = dependencies.includes("gpui");
 
   const suggestedAgentProfileIds: string[] = [];
   if (hasHono && hasNextOrVinext) {
@@ -138,6 +145,9 @@ export function detectProjectContext(targetPath: string): ProjectContext {
   }
   if (hasFlutter) {
     suggestedAgentProfileIds.push("flutter");
+  }
+  if (hasGpui) {
+    suggestedAgentProfileIds.push("rust-gpui");
   }
 
   const initialAgents =

@@ -5,6 +5,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.33.0]
+- **React Native (NativeWind) & Rust GPUI Skills + Agent Profiles**: Added \`react-native-architecture\`, \`react-native-nativewind\`, \`gpui-architecture\`, and \`gpui-ui-layout\` skills under \`Frameworks & UI\`, upgraded \`agents/react-native.md\` with NativeWind v4+ as primary styling standard, added \`agents/rust-gpui.md\` (\`Rust-GPUI\`), added \`Cargo.toml\` \`gpui\` auto-detection + Cargo onboarding, and excluded web-only skills on native-only React Native repos.
+
+---
+
 ## [v1.32.0]
 - **No HTML \`<table>\` for Listing Items — Compact Grid Item Rows**: Added universal UI rule across \`frontend-design\`, \`nextjs-architecture\`, \`react-core\`, and \`best-practices\` banning HTML \`<table>\` for entity lists in favor of \`<div>\`/\`View\` CSS Grid \`ItemGroup\`/\`Item\` rows (\`<= 3\` columns, \`<= 2\` rows, minimal padding).
 
@@ -38,6 +43,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ## [v1.29.0]
 - **Mobile Agent Profiles (\`React-Native\`, \`Flutter\`)**: Added \`react-native\` (Expo Router, TypeScript, Valibot, optional NativeWind, Zustand & \`@3lineas/groovepack\`) and \`flutter\` (Dart 3.x, Riverpod, GoRouter, optional Flutter UI & explicit custom color palette without Material shaders) to \`AGENT_PROFILE_CATALOG\` with automatic stack detection.
+
+---
+
+## [v1.33.0]
+- **React Native (NativeWind) & Rust GPUI Skills + Agent Profiles**: Added \`react-native-architecture\`, \`react-native-nativewind\`, \`gpui-architecture\`, and \`gpui-ui-layout\` skills under \`Frameworks & UI\`, upgraded \`agents/react-native.md\` with NativeWind v4+ as primary styling standard, added \`agents/rust-gpui.md\` (\`Rust-GPUI\`), added \`Cargo.toml\` \`gpui\` auto-detection + Cargo onboarding, and excluded web-only skills on native-only React Native repos.
 
 ---
 

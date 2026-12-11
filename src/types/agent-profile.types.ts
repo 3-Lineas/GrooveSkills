@@ -3,7 +3,8 @@ export type AgentProfileId =
   | "cf-turbo-hono-react"
   | "cf-nextjs"
   | "react-native"
-  | "flutter";
+  | "flutter"
+  | "rust-gpui";
 
 export interface AgentProfileMetadata {
   id: AgentProfileId;

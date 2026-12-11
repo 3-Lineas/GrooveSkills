@@ -4,6 +4,8 @@ All notable changes to `@3lineas/grooveskills` are documented in this file.
 
 For project-level version notes installed in your repository, see `.grooveskills/VERSIONS.md`.
 
+- **v1.33.0**:
+  - **React Native (NativeWind) & Rust GPUI (`gpui.rs`)**: Added `react-native-architecture`, `react-native-nativewind`, `gpui-architecture`, and `gpui-ui-layout` skills, upgraded `agents/react-native.md` for NativeWind v4+, added `agents/rust-gpui.md` (`Rust-GPUI`), and wired `Cargo.toml` `gpui` auto-detection + Cargo onboarding.
 - **v1.32.0**:
   - **No HTML `<table>` for Listing Items — Compact Grid Item Rows**: Added universal UI rule across `frontend-design`, `nextjs-architecture`, `react-core`, and `best-practices` banning HTML `<table>` for entity lists in favor of `<div>`/`View` CSS Grid `ItemGroup`/`Item` rows (`<= 3` columns, `<= 2` rows, minimal padding).
 - **v1.31.2**:

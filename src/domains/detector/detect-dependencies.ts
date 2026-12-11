@@ -43,6 +43,14 @@ export function detectDependencies(targetPath: string): PackageJsonDetection {
   if (existsSync(cargoPath)) {
     hasManifest = true;
     detected.add("rust");
+    try {
+      const cargoContent = readFileSync(cargoPath, "utf-8");
+      if (/^\s*gpui(?:-[a-z0-9_-]+)?\s*=|^\s*gpui\.workspace\s*=/m.test(cargoContent)) {
+        detected.add("gpui");
+      }
+    } catch {
+      // Ignore read errors gracefully
+    }
   }
 
   const pyprojectPath = join(targetPath, "pyproject.toml");

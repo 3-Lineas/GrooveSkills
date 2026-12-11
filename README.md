@@ -24,7 +24,7 @@ AI coding assistants perform at their highest potential when they share your tea
 | :--- | :--- | :--- |
 | **1. Core Project Harness (`.grooveskills/`)** | Built-in project onboarding, persistent memory, and an Organic & Outcome-Driven (ODD) 3-lane workflow installed automatically. | Every session starts oriented on your stack, real scripts, ADR records, outcome hypotheses, and verified checklists. |
 | **2. Curated Architectural Skills** | Battle-tested engineering standards covering Clean Code, TypeScript 5.5+, Rust, Python, Valibot, Hono RPC, React 19, Vitest, and UX Writing. | Your AI assistant writes clean, modular, strictly typed code matching your team's conventions. |
-| **3. Specialized Agent Profiles (`agents/`)** | Ready-to-use agent personas (`CF-Turbo-Hono-Next`, `CF-Turbo-Hono-React`, `CF-Nextjs`, `React-Native`, `Flutter`) with full read/write/terminal permissions, Golden Rules, and mandatory `.grooveskills/` + Bitacora workflow. | Selectable directly in Antigravity, Claude Code, and Gemini CLI (`.agents/agents/`, `.claude/agents/`, `.gemini/agents/`) and auto-preselects stack skills. |
+| **3. Specialized Agent Profiles (`agents/`)** | Ready-to-use agent personas (`CF-Turbo-Hono-Next`, `CF-Turbo-Hono-React`, `CF-Nextjs`, `React-Native`, `Flutter`, `Rust-GPUI`) with full read/write/terminal permissions, Golden Rules, and mandatory `.grooveskills/` + Bitacora workflow. | Selectable directly in Antigravity, Claude Code, and Gemini CLI (`.agents/agents/`, `.claude/agents/`, `.gemini/agents/`) and auto-preselects stack skills. |
 
 ---
 
@@ -143,6 +143,8 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.33.0**:
+  - **React Native (NativeWind) & Rust GPUI (`gpui.rs`)**: Added `react-native-architecture`, `react-native-nativewind`, `gpui-architecture`, and `gpui-ui-layout` skills, upgraded `agents/react-native.md` for NativeWind v4+, added `agents/rust-gpui.md` (`Rust-GPUI`), and wired `Cargo.toml` `gpui` auto-detection + Cargo onboarding.
 - **v1.32.0**:
   - **No HTML `<table>` for Listing Items — Compact Grid Item Rows**: Added universal UI rule across `frontend-design`, `nextjs-architecture`, `react-core`, and `best-practices` banning HTML `<table>` for entity lists in favor of `<div>`/`View` CSS Grid `ItemGroup`/`Item` rows (`<= 3` columns, `<= 2` rows, minimal padding).
 - **v1.31.2**:
@@ -151,8 +153,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
   - **Preselect New Suggested Skills on Existing Projects**: Updated `promptSkills` to merge `installedSkillIds` and `suggestedSkillIds` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
 - **v1.31.0**:
   - **First-Principles Engineering Skill (`first-principles-engineering`)**: Added a new `Core & Methodology` skill (auto-selected by default and included in all agent profiles) with 4 modular playbooks: extreme performance redesigns (100x), radical codebase simplification, bug-history property-based testing, and implicit invariant proofs/counterexamples.
-- **v1.30.1**:
-  - **Strict English & Concise Agent Responses**: Enforced that all agent chat replies must be in English and concise (exceptions: end-user UI copy in project code and daily bitacora), and removed non-English onboarding/update prompts.
 
 ---
 
@@ -206,6 +206,10 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
 | `wails-architecture` | **Wails v3 Desktop Architecture (Go 1.27 + React)** | Pure Wails v3 desktop architecture: thin Go bound services, `Pipeline` + atomic Actions, sanitized IPC errors, `@wailsio/runtime` events, and GroovePack bridge. | `wails/v3` in `go.mod` or `@wailsio/runtime` |
 | `flutter-architecture` | **Flutter Clean Architecture & Riverpod** | Layered Flutter architecture with Riverpod (`Notifier`/`AsyncNotifier`), pure atomic Actions (1 HTTP/DB call), `go_router`, `l10n`, and async mounted safety. | `sdk: flutter` in `pubspec.yaml` |
 | `flutter-ui-layout` | **Flutter UI, Adaptive Layouts & Accessibility** | Constraint-driven layouts, responsive breakpoints, widget performance (`const`, lazy builders, previews), and WCAG `Semantics` (`>=48dp` targets). | `sdk: flutter` in `pubspec.yaml` |
+| `react-native-architecture` | **React Native & Expo Architecture** | Clean Expo Router architecture, atomic Actions (1 API/storage call), GroovePack, Valibot boundaries, `expo-secure-store`, and Zustand. | `react-native` / `expo` in `package.json` |
+| `react-native-nativewind` | **React Native UI & NativeWind v4+** | NativeWind v4+ styling, `vars()` theme tokens, explicit dark mode, `cssInterop`/`remapProps`, safe areas, `FlashList`, and accessible targets. | `react-native` / `expo` / `nativewind` |
+| `gpui-architecture` | **GPUI Architecture (`gpui.rs`)** | GPUI Rust desktop architecture: `Application`/`Window`, `Entity<T>`, `cx.spawn` + `background_spawn`, pure Domain Actions vs `actions!`, and `#[gpui::test]`. | `gpui` in `Cargo.toml` |
+| `gpui-ui-layout` | **GPUI UI, Styling & Keyboard Layout** | `Render` vs `RenderOnce`, Taffy Flexbox fluent styling, `Global` theme tokens, `FocusHandle`/`Focusable`, `uniform_list`, and compact item rows. | `gpui` in `Cargo.toml` |
 
 ---
 

@@ -18,10 +18,18 @@ async function runAgentProfileTests(): Promise<void> {
     assert.ok(!mergedNext.includes("react-create-page"), "Should exclude react-create-page");
     assert.ok(mergedNext.includes("hono"), "Should include hono");
 
-    const mergedReactNative = mergeProfileSkills(["react-native"], ["odd-ai"]);
+    const mergedReactNative = mergeProfileSkills(["react-native"], ["react-create-page", "odd-ai"]);
     assert.ok(mergedReactNative.includes("react-core"), "Should include react-core");
     assert.ok(mergedReactNative.includes("react-advanced"), "Should include react-advanced");
+    assert.ok(mergedReactNative.includes("react-native-architecture"), "Should include react-native-architecture");
+    assert.ok(mergedReactNative.includes("react-native-nativewind"), "Should include react-native-nativewind");
+    assert.ok(!mergedReactNative.includes("react-create-page"), "Should exclude react-create-page");
     assert.ok(mergedReactNative.includes("typescript-clean"), "Should include typescript-clean");
+
+    const mergedRustGpui = mergeProfileSkills(["rust-gpui"], ["odd-ai"]);
+    assert.ok(mergedRustGpui.includes("rust-clean"), "Should include rust-clean");
+    assert.ok(mergedRustGpui.includes("gpui-architecture"), "Should include gpui-architecture");
+    assert.ok(mergedRustGpui.includes("gpui-ui-layout"), "Should include gpui-ui-layout");
 
     const mergedFlutter = mergeProfileSkills(["flutter"], ["odd-ai"]);
     assert.ok(mergedFlutter.includes("flutter-architecture"), "Should include flutter-architecture");
@@ -148,6 +156,31 @@ async function runAgentProfileTests(): Promise<void> {
       );
       assert.ok(flutterContent.includes("name: flutter"), "Flutter frontmatter should match");
       assert.ok(!flutterContent.includes("{{LANGUAGE_BLOCK}}"), "Flutter language block should be replaced");
+
+      writeFileSync(
+        join(mobileRoot, "Cargo.toml"),
+        `[package]\nname = "gpui_app"\n[dependencies]\ngpui = "0.1"\n`
+      );
+      const detectedGpui = detectProjectContext(mobileRoot);
+      assert.ok(
+        detectedGpui.suggestedAgentProfileIds?.includes("rust-gpui"),
+        "Should auto-suggest rust-gpui agent profile"
+      );
+      const gpuiInstall = await installSkills({
+        targetPath: mobileRoot,
+        selectedSkillIds: ["best-practices", "odd-ai"],
+        selectedAgents: ["antigravity", "claude", "gemini"],
+        forceOverwrite: true,
+        language: "es",
+        selectedAgentProfileIds: ["rust-gpui"],
+      });
+      assert.deepEqual(gpuiInstall.installedAgentProfiles, ["rust-gpui"]);
+      const gpuiContent = readFileSync(
+        join(mobileRoot, ".grooveskills", "agents", "rust-gpui.md"),
+        "utf-8"
+      );
+      assert.ok(gpuiContent.includes("name: rust-gpui"), "Rust-GPUI frontmatter should match");
+      assert.ok(!gpuiContent.includes("{{LANGUAGE_BLOCK}}"), "Rust-GPUI language block should be replaced");
     } finally {
       rmSync(mobileRoot, { recursive: true, force: true });
     }

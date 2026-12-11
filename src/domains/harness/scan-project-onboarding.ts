@@ -9,6 +9,7 @@ import {
   detectGoOrWailsCommands,
   detectGoOrWailsProjectName,
 } from "@/domains/harness/detect-go-onboarding";
+import { detectRustCommands } from "@/domains/harness/detect-rust-onboarding";
 
 export interface ProjectOnboardingProfile {
   projectName: string;
@@ -92,6 +93,10 @@ function detectCommands(targetPath: string, packageManager: string): Record<stri
     const dartCommands = detectDartOrFlutterCommands(targetPath);
     if (Object.keys(dartCommands).length > 0) {
       return dartCommands;
+    }
+    const rustCommands = detectRustCommands(targetPath);
+    if (Object.keys(rustCommands).length > 0) {
+      return rustCommands;
     }
     return detectGoOrWailsCommands(targetPath);
   }

@@ -81,7 +81,7 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
     name: "React-Native",
     fileName: "react-native.md",
     description:
-      "React Native / Expo (Expo Router) + TypeScript + Valibot (NativeWind, Zustand & GroovePack recommended)",
+      "React Native / Expo (Expo Router) + NativeWind v4+ + TypeScript + Valibot (Zustand & GroovePack recommended)",
     recommendedSkills: [
       "best-practices",
       "world-class-engineering",
@@ -90,6 +90,8 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
       "valibot-validation",
       "react-core",
       "react-advanced",
+      "react-native-architecture",
+      "react-native-nativewind",
       "groovepack-errors",
       "groovepack-pipeline",
       "groovepack-api",
@@ -99,7 +101,7 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
       "security-audit",
       "testing-vitest",
     ],
-    dependencies: ["react-native", "expo"],
+    dependencies: ["react-native", "expo", "nativewind"],
   },
   {
     id: "flutter",
@@ -120,5 +122,24 @@ export const AGENT_PROFILE_CATALOG: AgentProfileMetadata[] = [
       "security-audit",
     ],
     dependencies: ["flutter", "dart"],
+  },
+  {
+    id: "rust-gpui",
+    name: "Rust-GPUI",
+    fileName: "rust-gpui.md",
+    description:
+      "Rust 2024 + GPUI (gpui.rs) GPU-accelerated desktop apps with Entity<T>, Render/RenderOnce & #[gpui::test]",
+    recommendedSkills: [
+      "best-practices",
+      "world-class-engineering",
+      "first-principles-engineering",
+      "rust-clean",
+      "gpui-architecture",
+      "gpui-ui-layout",
+      "ux-writing",
+      "external-service-adapters",
+      "security-audit",
+    ],
+    dependencies: ["gpui"],
   },
 ];
