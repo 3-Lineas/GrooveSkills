@@ -83,7 +83,34 @@ Before touching HTML, CSS, or React, define:
 
 ---
 
-## 6. Sibling Skills
+## 6. No HTML `<table>` for Listing Items — Compact Grid Item Rows
+
+- **Forbidden**: Never use HTML `<table>`, `<thead>`, `<tbody>`, `<tr>`, or `<td>` to render lists or entity collections in web UIs.
+- **Required**: Render each list item as a `<div>` (or `View` on React Native) using CSS Grid styled like shadcn's `Item` component (`ItemGroup` + `Item`, `role="list"` / `role="listitem"`).
+- **Density Constraint**: Each item row MUST have at most **3 columns** and **2 rows** of content with **minimal padding** (`p-2` / `py-2 px-3`) for compact, scannable density without horizontal overflow on mobile or desktop.
+
+```tsx
+// ✅ DO: Compact CSS Grid Item Row (<= 3 cols, <= 2 rows, minimal padding)
+<div role="list" className="divide-y rounded-lg border">
+  {items.map((item) => (
+    <div key={item.id} role="listitem" className="grid grid-cols-[auto_1fr_auto] items-center gap-3 px-3 py-2">
+      <Avatar src={item.avatarUrl} />
+      <div className="min-w-0">
+        <p className="truncate font-medium text-sm">{item.title}</p>
+        <p className="truncate text-muted-foreground text-xs">{item.subtitle}</p>
+      </div>
+      <Badge>{item.status}</Badge>
+    </div>
+  ))}
+</div>
+
+// ❌ DON'T: HTML table for entity lists
+<table><thead><tr><th>Name</th><th>Status</th></tr></thead><tbody>...</tbody></table>
+```
+
+---
+
+## 7. Sibling Skills
 
 - **`ux-writing`**: Persuasive, empathetic microcopy and actionable CTA rules.
 - **`react-core`**: Modern React component composition without anti-patterns.

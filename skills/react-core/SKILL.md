@@ -98,6 +98,9 @@ export function EmptyState() {
 }
 ```
 
+### Compact Grid Item Rows (No HTML `<table>`)
+- Never use `<table>`, `<thead>`, `<tbody>`, `<tr>`, or `<td>` for entity lists. Render each item as a `<div>` (or `View` on React Native) using CSS Grid (`role="list"` / `role="listitem"`), styled like shadcn's `Item` (`ItemGroup` + `Item`), constrained to **<= 3 columns**, **<= 2 rows**, and **minimal padding** (`px-3 py-2`).
+
 ---
 
 ## 3. Avoid `useEffect` — Example: Derived Values with `const`

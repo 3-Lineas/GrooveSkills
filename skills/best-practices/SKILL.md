@@ -126,3 +126,9 @@ const crewId = ctx.get("user")?.crewId ?? ctx.req.query("crewId");
 ## 5. Golden Rule #11: Derive Computed State Directly — Avoid Reactive Effect Sync
 
 Always compute derivable values directly (e.g. inline `const` during evaluation/render) instead of duplicating state and synchronizing it with reactive effects. For React projects, see **`react-core`** for the strict prohibition of `useEffect` by default (permitted only as a last resort when no other way exists to synchronize with an external system).
+
+---
+
+## 6. Golden Rule #12: No HTML `<table>` for Listing Items — Compact Grid Item Rows
+
+Never use `<table>`, `<thead>`, `<tbody>`, `<tr>`, or `<td>` to render entity lists in web UIs. Always render each list item as a `<div>` (or `View` on React Native) using CSS Grid (`role="list"` / `role="listitem"`) styled like shadcn `Item` (`ItemGroup` + `Item`), constrained to **<= 3 columns**, **<= 2 rows**, and **minimal padding** (`px-3 py-2`).

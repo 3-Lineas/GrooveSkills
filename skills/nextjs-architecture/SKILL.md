@@ -106,3 +106,9 @@ src/
 - [GroovePack Actions, Toast & Cookie Auth](./references/groovepack-actions-and-auth.md)
 - [Server Pages, Loading Skeleton & URL State](./references/server-pages-loading-and-url-state.md)
 - [Vinext Deployment & Configuration for Cloudflare](./references/vinext-cloudflare.md)
+
+---
+
+## UI Listing Rule: Compact Grid Item Rows (No HTML `<table>`)
+
+Never use `<table>`, `<thead>`, `<tbody>`, `<tr>`, or `<td>` to render entity lists. Use `<div>` CSS Grid rows (`role="list"` / `role="listitem"`) styled like shadcn `Item` (`ItemGroup` + `Item`) with at most **3 columns**, **2 rows**, and **minimal padding** (`px-3 py-2`). See `frontend-design` for the Do / Don't snippet.
