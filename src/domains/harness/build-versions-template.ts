@@ -5,6 +5,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.31.2]
+- **Paginated Grouped Skills Selector & Clean Labels**: Replaced non-paginated \`groupMultiselect\` with a viewport-paginated \`GroupMultiSelectPrompt\` (\`@clack/core\`), eliminating terminal ghosting/duplication, adding a clear \`❯\` cursor indicator, and removing all gray parenthesized \`hint\` text.
+
+---
+
 ## [v1.31.1]
 - **Preselect New Suggested Skills on Existing Projects**: Updated \`promptSkills\` to merge \`installedSkillIds\` and \`suggestedSkillIds\` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
 
@@ -28,6 +33,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ## [v1.29.0]
 - **Mobile Agent Profiles (\`React-Native\`, \`Flutter\`)**: Added \`react-native\` (Expo Router, TypeScript, Valibot, optional NativeWind, Zustand & \`@3lineas/groovepack\`) and \`flutter\` (Dart 3.x, Riverpod, GoRouter, optional Flutter UI & explicit custom color palette without Material shaders) to \`AGENT_PROFILE_CATALOG\` with automatic stack detection.
+
+---
+
+## [v1.31.2]
+- **Paginated Grouped Skills Selector & Clean Labels**: Replaced non-paginated \`groupMultiselect\` with a viewport-paginated \`GroupMultiSelectPrompt\` (\`@clack/core\`), eliminating terminal ghosting/duplication, adding a clear \`❯\` cursor indicator, and removing all gray parenthesized \`hint\` text.
 
 ---
 

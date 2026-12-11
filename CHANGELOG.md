@@ -4,6 +4,8 @@ All notable changes to `@3lineas/grooveskills` are documented in this file.
 
 For project-level version notes installed in your repository, see `.grooveskills/VERSIONS.md`.
 
+- **v1.31.2**:
+  - **Paginated Grouped Skills Selector & Clean Labels**: Replaced non-paginated `groupMultiselect` with a viewport-paginated `GroupMultiSelectPrompt` (`@clack/core`), eliminating terminal ghosting/duplication, adding a clear `❯` cursor indicator, and removing all gray parenthesized `hint` text.
 - **v1.31.1**:
   - **Preselect New Suggested Skills on Existing Projects**: Updated `promptSkills` to merge `installedSkillIds` and `suggestedSkillIds` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
 - **v1.31.0**:

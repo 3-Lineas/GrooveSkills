@@ -143,6 +143,8 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.31.2**:
+  - **Paginated Grouped Skills Selector & Clean Labels**: Replaced non-paginated `groupMultiselect` with a viewport-paginated `GroupMultiSelectPrompt` (`@clack/core`), eliminating terminal ghosting/duplication, adding a clear `❯` cursor indicator, and removing all gray parenthesized `hint` text.
 - **v1.31.1**:
   - **Preselect New Suggested Skills on Existing Projects**: Updated `promptSkills` to merge `installedSkillIds` and `suggestedSkillIds` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
 - **v1.31.0**:
@@ -152,8 +154,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
 - **v1.30.0**:
   - **English-First Policy & Concise Output Protocol**: Enforced English-only technical artifacts, code, plans, walkthroughs, and internal docs (exceptions: user communication and daily bitacora), plus the Concise Output & Artifacts Protocol in `AGENTS.md`/`CLAUDE.md`.
   - **Dual Language Selection (User + Bitacora)**: Added `bitacoraLanguage` prompt on install/update (user language vs English, auto-skipped if user language is `en`), persisted in `.grooveskills/config.json`.
-- **v1.29.0**:
-  - **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo Router, TypeScript, Valibot, plus optional recommended NativeWind, Zustand, and `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod, GoRouter, optional recommended Flutter UI, and explicit custom color palette without Material tonal shaders) with automatic stack detection.
 
 ---
 

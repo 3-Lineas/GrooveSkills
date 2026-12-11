@@ -1,6 +1,6 @@
 {
   "name": "@3lineas/grooveskills",
-  "version": "1.31.1",
+  "version": "1.31.2",
   "description": "Multi-agent CLI to install opinionated AI coding skills and architectural standards (Hono, React, Next.js, and more)",
   "type": "module",
   "bin": {
@@ -36,6 +36,7 @@
   "author": "3-Lineas",
   "license": "MIT",
   "dependencies": {
+    "@clack/core": "0.4.1",
     "@clack/prompts": "^0.9.1",
     "commander": "^13.1.0",
     "picocolors": "^1.1.1",
