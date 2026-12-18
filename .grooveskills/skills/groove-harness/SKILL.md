@@ -1,29 +1,11 @@
-### Task Compaction Rule (Daily & Monthly)
-- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
-- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
-- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
-- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
-
 ---
 name: groove-harness
 description: Lightweight project harness, context memory, and ODD 3-lane task execution (Answer, Task, Spec) for AI coding agents.
-### Task Compaction Rule (Daily & Monthly)
-- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
-- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
-- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
-- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
-
 ---
 
 # GrooveSkills Harness — Project Control Plane
 
 A lightweight, non-intrusive harness living entirely within `.grooveskills/`. It gives agents persistent project memory, clear architectural boundaries, and a disciplined Organic & Outcome-Driven (ODD) 3-lane execution flow.
-
-### Task Compaction Rule (Daily & Monthly)
-- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
-- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
-- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
-- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
 
 ---
 
@@ -92,12 +74,6 @@ Every request is governed by the 7-step ODD protocol (*Authorize, Explore, Resol
 - **`.grooveskills/memory/tasks/`**: Individual active feature records (`YY-MM-DD-<slug>.md`), compacted daily summaries (`YY-MM-DD.md`), and compacted monthly summaries (`YY-MM.md`) holding outcome hypotheses, checklists, carry-over items, and observed proof.
 - **`.grooveskills/bitacora/`**: Monthly markdown summaries for daily developer progress tracking.
 
-### Task Compaction Rule (Daily & Monthly)
-- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
-- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
-- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
-- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
-
 ---
 
 ## 5. Core Principles
@@ -111,4 +87,3 @@ Every request is governed by the 7-step ODD protocol (*Authorize, Explore, Resol
 7. **1 DB Call per Action & Mandatory Pipeline Chaining**: Every database query or mutation must live in its own dedicated Action (max 1 DB query per Action). Monolithic use-case actions (like `register-user.action.ts`) are strictly forbidden; routes must chain atomic actions via `Pipeline`.
 8. **Respect Best Practices**: All code must follow strict typing, guard clauses, SRP, direct imports (no barrels), and file limits (<200 lines).
 9. **World-Business-Grade Standard (Zero Tech-Debt Workarounds)**: Deliver production-grade root-cause solutions by default. Never propose or implement permissive fallbacks, optional auth bypasses, or silent compatibility shims in `Lane 2 (Task)` or `Lane 3 (Spec)` to avoid updating existing tests or callers, unless the user explicitly approves a reduced scope.
-
