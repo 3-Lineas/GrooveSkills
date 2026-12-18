@@ -4,6 +4,8 @@ All notable changes to `@3lineas/grooveskills` are documented in this file.
 
 For project-level version notes installed in your repository, see `.grooveskills/VERSIONS.md`.
 
+- **v1.34.1**:
+  - **Fix `groove-harness/SKILL.md` YAML Frontmatter**: Restored clean YAML frontmatter delimiters in `skills/groove-harness/SKILL.md` so IDE skill loaders parse `groove-harness` cleanly.
 - **v1.34.0**:
   - **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across `buildAgentHarnessBlock`, `groove-harness`, `odd-ai`, and all specialized agent profiles (`YY-MM-DD.md` for previous days in the current month, `YY-MM.md` for previous months, preserving `## Carry-Over (Pending)` and deleting compacted source files), plus automatic `compactPreviousTasks()` execution inside `installHarness()`.
 - **v1.33.0**:

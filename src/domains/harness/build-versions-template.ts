@@ -5,6 +5,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.34.1]
+- **Fix \`groove-harness/SKILL.md\` YAML Frontmatter**: Restored clean YAML frontmatter delimiters (\`---\`) in \`skills/groove-harness/SKILL.md\` so IDE skill loaders parse \`groove-harness\` cleanly.
+
+---
+
 ## [v1.34.0]
 - **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across \`buildAgentHarnessBlock\`, \`groove-harness\`, \`odd-ai\`, and all specialized agent profiles (\`YY-MM-DD.md\` for previous days in the current month, \`YY-MM.md\` for previous months, preserving \`## Carry-Over (Pending)\` for unfinished tasks and deleting compacted source files), plus automatic \`compactPreviousTasks()\` execution inside \`installHarness()\`.
 
@@ -48,6 +53,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ## [v1.29.0]
 - **Mobile Agent Profiles (\`React-Native\`, \`Flutter\`)**: Added \`react-native\` (Expo Router, TypeScript, Valibot, optional NativeWind, Zustand & \`@3lineas/groovepack\`) and \`flutter\` (Dart 3.x, Riverpod, GoRouter, optional Flutter UI & explicit custom color palette without Material shaders) to \`AGENT_PROFILE_CATALOG\` with automatic stack detection.
+
+---
+
+## [v1.34.1]
+- **Fix \`groove-harness/SKILL.md\` YAML Frontmatter**: Restored clean YAML frontmatter delimiters (\`---\`) in \`skills/groove-harness/SKILL.md\` so IDE skill loaders parse \`groove-harness\` cleanly.
 
 ---
 

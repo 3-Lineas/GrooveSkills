@@ -143,6 +143,8 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.34.1**:
+  - **Fix `groove-harness/SKILL.md` YAML Frontmatter**: Restored clean YAML frontmatter delimiters in `skills/groove-harness/SKILL.md` so IDE skill loaders parse `groove-harness` cleanly.
 - **v1.34.0**:
   - **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across harness instructions, `groove-harness`, `odd-ai`, and all specialized agent profiles (`YY-MM-DD.md` for previous days in the current month, `YY-MM.md` for previous months, preserving `## Carry-Over (Pending)` and deleting compacted source files), plus automatic `compactPreviousTasks()` execution during `installHarness()`.
 - **v1.33.0**:
@@ -151,8 +153,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
   - **No HTML `<table>` for Listing Items — Compact Grid Item Rows**: Added universal UI rule across `frontend-design`, `nextjs-architecture`, `react-core`, and `best-practices` banning HTML `<table>` for entity lists in favor of `<div>`/`View` CSS Grid `ItemGroup`/`Item` rows (`<= 3` columns, `<= 2` rows, minimal padding).
 - **v1.31.2**:
   - **Paginated Grouped Skills Selector & Clean Labels**: Replaced non-paginated `groupMultiselect` with a viewport-paginated `GroupMultiSelectPrompt` (`@clack/core`), eliminating terminal ghosting/duplication, adding a clear `❯` cursor indicator, and removing all gray parenthesized `hint` text.
-- **v1.31.1**:
-  - **Preselect New Suggested Skills on Existing Projects**: Updated `promptSkills` to merge `installedSkillIds` and `suggestedSkillIds` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
 
 ---
 
