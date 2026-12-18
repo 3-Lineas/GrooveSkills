@@ -3,6 +3,8 @@ import { join } from "node:path";
 import type { InstallTransaction } from "@/domains/fs/install-transaction";
 
 const CHRONO_TASK_REGEX = /^\d{2}-\d{2}-\d{2}-.+\.md$/;
+const DAILY_COMPACTED_REGEX = /^\d{2}-\d{2}-\d{2}\.md$/;
+const MONTHLY_COMPACTED_REGEX = /^\d{2}-\d{2}\.md$/;
 const FRONTMATTER_DATE_REGEX = /^createdAt:\s*["']?(\d{4})-(\d{2})-(\d{2})["']?/m;
 const SHORT_FRONTMATTER_DATE_REGEX = /^createdAt:\s*["']?(\d{2})-(\d{2})-(\d{2})["']?/m;
 
@@ -75,8 +77,12 @@ export function normalizeTaskFileNames(
       continue;
     }
 
-    // Already follows YY-MM-DD-<slug>.md
-    if (CHRONO_TASK_REGEX.test(fileName)) {
+    // Already follows YY-MM-DD-<slug>.md or is a compacted daily/monthly summary
+    if (
+      CHRONO_TASK_REGEX.test(fileName) ||
+      DAILY_COMPACTED_REGEX.test(fileName) ||
+      MONTHLY_COMPACTED_REGEX.test(fileName)
+    ) {
       results.push({
         originalFileName: fileName,
         normalizedFileName: fileName,

@@ -16,11 +16,13 @@ export function runNormalizeTaskFilenamesTests(): void {
     writeFileSync(join(testDir, "00-onboarding.md"), "---\ncreatedAt: 2026-11-01\n---\n# Onboarding");
     writeFileSync(join(testDir, "_template.md"), "---\ncreatedAt: ${CURRENT_DATE}\n---\n# Template");
 
-    // 2. Already normalized task should NOT be touched
+    // 2. Already normalized task and compacted daily/monthly files should NOT be touched
     writeFileSync(
       join(testDir, "26-11-05-my-task.md"),
       "---\ncreatedAt: 2026-11-05\n---\n# Existing chrono task"
     );
+    writeFileSync(join(testDir, "26-12-11.md"), "# Tasks Summary: 2026-12-11\n");
+    writeFileSync(join(testDir, "26-11.md"), "# Tasks Summary: 2026-11\n");
 
     // 3. Task with YYYY-MM-DD frontmatter
     writeFileSync(
@@ -62,6 +64,8 @@ export function runNormalizeTaskFilenamesTests(): void {
     assert.ok(filesAfter.includes("00-onboarding.md"), "00-onboarding.md must remain untouched");
     assert.ok(filesAfter.includes("_template.md"), "_template.md must remain untouched");
     assert.ok(filesAfter.includes("26-11-05-my-task.md"), "26-11-05-my-task.md must remain untouched");
+    assert.ok(filesAfter.includes("26-12-11.md"), "Compacted daily file 26-12-11.md must remain untouched");
+    assert.ok(filesAfter.includes("26-11.md"), "Compacted monthly file 26-11.md must remain untouched");
     assert.ok(filesAfter.includes("26-11-02-auth-flow.md"), "auth-flow.md must be renamed to 26-11-02-auth-flow.md");
     assert.ok(filesAfter.includes("26-10-15-billing-system.md"), "billing-system.md must be renamed");
 
