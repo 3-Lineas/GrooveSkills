@@ -10,7 +10,7 @@ import { formatOwnerName } from "@/domains/fs/inspect-file-access";
 import { resolveGrooveSkillsVersion } from "@/domains/harness/resolve-grooveskills-version";
 import { renderProjectStatus } from "@/domains/ui/render-project-status";
 import type { AgentId } from "@/types/agent.types";
-import type { ProjectLanguage } from "@/types/harness.types";
+import type { ProjectLanguage, TaskGranularity } from "@/types/harness.types";
 
 export interface CliOptions {
   skills?: string[];
@@ -19,6 +19,7 @@ export interface CliOptions {
   yes?: boolean;
   harness?: boolean;
   language?: ProjectLanguage;
+  taskGranularity?: TaskGranularity;
   forceOnboarding?: boolean;
   isUpdate?: boolean;
   isAudit?: boolean;
@@ -90,6 +91,8 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
     const language = options.language ?? context.configuredLanguage ?? "es";
     const bitacoraLanguage =
       context.configuredBitacoraLanguage ?? language;
+    const taskGranularity: TaskGranularity =
+      options.taskGranularity ?? context.configuredTaskGranularity ?? "standard";
     const installedVersionLabel = context.installedVersion
       ? `v${context.installedVersion}`
       : context.hasLegacyConfigVersion
@@ -111,6 +114,7 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
       detectedDependencies: context.detectedDependencies,
       language,
       bitacoraLanguage,
+      taskGranularity,
       forceOnboarding: false,
     });
 
@@ -129,6 +133,8 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
     const language = options.language ?? context.configuredLanguage ?? "es";
     const bitacoraLanguage =
       context.configuredBitacoraLanguage ?? language;
+    const taskGranularity: TaskGranularity =
+      options.taskGranularity ?? context.configuredTaskGranularity ?? "standard";
     const result = await installSkills({
       targetPath,
       selectedSkillIds: options.skills || [],
@@ -138,6 +144,7 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
       detectedDependencies: context.detectedDependencies,
       language,
       bitacoraLanguage,
+      taskGranularity,
       forceOnboarding: options.forceOnboarding,
     });
 
@@ -165,5 +172,5 @@ export async function runGrooveSkills(options: CliOptions = {}): Promise<void> {
     return;
   }
 
-  await runInteractiveUi(context, Boolean(options.forceOnboarding));
+  await runInteractiveUi(context, Boolean(options.forceOnboarding), options.taskGranularity);
 }

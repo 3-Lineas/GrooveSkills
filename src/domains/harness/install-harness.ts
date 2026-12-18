@@ -1,7 +1,8 @@
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   getProjectBitacoraDir,
+  getProjectConfigPath,
   getProjectMemoryDir,
   getProjectTasksDir,
 } from "@/domains/project-store/project-paths";
@@ -16,13 +17,29 @@ import { buildVersionsTemplate } from "@/domains/harness/build-versions-template
 import { scanProjectOnboarding } from "@/domains/harness/scan-project-onboarding";
 import { normalizeTaskFileNames } from "@/domains/harness/normalize-task-filenames";
 import { compactPreviousTasks } from "@/domains/harness/compact-previous-tasks";
+import { parseTaskGranularity } from "@/domains/harness/parse-task-granularity";
 import { upsertAgentInstructions } from "@/domains/harness/upsert-agent-instructions";
 import { safeWriteFileSync } from "@/domains/fs/safe-file-writer";
 import type { InstallTransaction } from "@/domains/fs/install-transaction";
 import type {
   HarnessInstallOptions,
   HarnessInstallResult,
+  TaskGranularity,
 } from "@/types/harness.types";
+
+function readExistingTaskGranularity(targetPath: string): TaskGranularity | undefined {
+  const configPath = getProjectConfigPath(targetPath);
+  if (!existsSync(configPath)) {
+    return undefined;
+  }
+
+  try {
+    const parsed = JSON.parse(readFileSync(configPath, "utf-8")) as { taskGranularity?: unknown };
+    return parseTaskGranularity(parsed.taskGranularity);
+  } catch {
+    return undefined;
+  }
+}
 
 function writeTrackedFile(
   filePath: string,
@@ -44,6 +61,10 @@ export function installHarness(options: HarnessInstallOptions): HarnessInstallRe
   const bitacoraDir = getProjectBitacoraDir(options.targetPath);
   const language = options.language ?? "es";
   const bitacoraLanguage = options.bitacoraLanguage ?? language;
+  const previousTaskGranularity = readExistingTaskGranularity(options.targetPath);
+  const taskGranularity = options.taskGranularity ?? previousTaskGranularity ?? "standard";
+  const taskGranularityChanged =
+    options.taskGranularity !== undefined && options.taskGranularity !== previousTaskGranularity;
   const forceOnboarding = Boolean(options.forceOnboarding);
   const transaction = options.transaction;
 
@@ -96,8 +117,8 @@ export function installHarness(options: HarnessInstallOptions): HarnessInstallRe
   }
 
   const templateTaskPath = join(tasksDir, "_template.md");
-  if (!existsSync(templateTaskPath)) {
-    writeTrackedFile(templateTaskPath, buildTaskTemplate(), transaction);
+  if (!existsSync(templateTaskPath) || forceOnboarding || taskGranularityChanged) {
+    writeTrackedFile(templateTaskPath, buildTaskTemplate(taskGranularity), transaction);
     createdFiles.push(templateTaskPath);
   }
 
@@ -109,7 +130,8 @@ export function installHarness(options: HarnessInstallOptions): HarnessInstallRe
     options.selectedAgents,
     language,
     transaction,
-    bitacoraLanguage
+    bitacoraLanguage,
+    taskGranularity
   );
   createdFiles.push(...instructions);
 

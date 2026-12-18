@@ -1,5 +1,5 @@
 import type { AgentId } from "@/types/agent.types";
-import type { ProjectLanguage } from "@/types/harness.types";
+import type { ProjectLanguage, TaskGranularity } from "@/types/harness.types";
 
 export interface ProjectContext {
   targetPath: string;
@@ -13,6 +13,7 @@ export interface ProjectContext {
   harnessExists: boolean;
   configuredLanguage?: ProjectLanguage;
   configuredBitacoraLanguage?: ProjectLanguage;
+  configuredTaskGranularity?: TaskGranularity;
   configuredSkills?: string[];
   configuredAgentProfiles?: string[];
   configuredAgents?: AgentId[];

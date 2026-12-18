@@ -49,6 +49,12 @@ A hybrid software engineering methodology tailored for AI coding assistants. It 
 Before modifying source files for substantial tasks, record the **Outcome Hypothesis** in `.grooveskills/memory/tasks/YY-MM-DD-<slug>.md`:
 > *"By [Output / Technical Change], [Outcome / Verifiable Behavior] will occur, proven by [Evidence / Test / Build Command]."*
 
+When `.grooveskills/config.json` sets `"taskGranularity": "atomic-fast"`, decompose the plan into independent, self-contained subtasks (**1 to 3 files max**, <200 lines each) for clean-session execution with lightweight executor models (`Gemini Helium Medium` / `Hydrogen Medium`). Each subtask MUST explicitly specify:
+1. **Target Files:** exact paths to create or modify.
+2. **Contract / Input-Output:** exact types, function signatures, or schemas.
+3. **Relevant Skills:** exact skills to read before writing code.
+4. **Verification Command:** deterministic command to validate that individual subtask.
+
 ### Step 6: Execute Proportionate Clean Code
 - Apply strict typing (zero `any`), guard clauses (no nested `if`s), SRP, and file limit (<200 lines).
 - Avoid premature optimizations; implement exactly what the outcome demands.

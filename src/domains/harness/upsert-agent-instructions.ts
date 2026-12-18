@@ -4,7 +4,7 @@ import { buildAgentHarnessBlock } from "@/domains/harness/build-agent-harness-bl
 import { safeWriteFileSync } from "@/domains/fs/safe-file-writer";
 import type { InstallTransaction } from "@/domains/fs/install-transaction";
 import type { AgentId } from "@/types/agent.types";
-import type { ProjectLanguage } from "@/types/harness.types";
+import type { ProjectLanguage, TaskGranularity } from "@/types/harness.types";
 
 const START_MARKER = "<!-- grooveskills:harness:start -->";
 const END_MARKER = "<!-- grooveskills:harness:end -->";
@@ -24,13 +24,14 @@ function applyHarnessBlock(
   filePath: string,
   language: ProjectLanguage = "es",
   transaction?: InstallTransaction,
-  bitacoraLanguage?: ProjectLanguage
+  bitacoraLanguage?: ProjectLanguage,
+  taskGranularity: TaskGranularity = "standard"
 ): void {
   if (transaction) {
     transaction.recordBeforeWrite(filePath);
   }
 
-  const block = buildAgentHarnessBlock(language, undefined, bitacoraLanguage);
+  const block = buildAgentHarnessBlock(language, undefined, bitacoraLanguage, taskGranularity);
 
   if (!existsSync(filePath)) {
     writeWithTransaction(filePath, `${block}\n`, transaction);
@@ -55,17 +56,18 @@ export function upsertAgentInstructions(
   selectedAgents: AgentId[],
   language: ProjectLanguage = "es",
   transaction?: InstallTransaction,
-  bitacoraLanguage?: ProjectLanguage
+  bitacoraLanguage?: ProjectLanguage,
+  taskGranularity: TaskGranularity = "standard"
 ): string[] {
   const updatedFiles: string[] = [];
 
   const agentsMdPath = join(targetPath, "AGENTS.md");
-  applyHarnessBlock(agentsMdPath, language, transaction, bitacoraLanguage);
+  applyHarnessBlock(agentsMdPath, language, transaction, bitacoraLanguage, taskGranularity);
   updatedFiles.push(agentsMdPath);
 
   if (selectedAgents.includes("claude")) {
     const claudeMdPath = join(targetPath, "CLAUDE.md");
-    applyHarnessBlock(claudeMdPath, language, transaction, bitacoraLanguage);
+    applyHarnessBlock(claudeMdPath, language, transaction, bitacoraLanguage, taskGranularity);
     updatedFiles.push(claudeMdPath);
   }
 

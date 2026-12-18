@@ -113,6 +113,7 @@ npx @3lineas/grooveskills audit [path] --output ./audit-results
 | `-s, --skills <skills...>` | Space-separated list of skill IDs to install | `--skills odd-ai best-practices` |
 | `-a, --agents <agents...>` | Target AI assistants (`antigravity`, `claude`, `cursor`, `gemini`) | `--agents antigravity cursor` |
 | `-l, --language <lang>` | Set the language for user-facing copy (`es`, `en`, `pt`, `it`, `fr`) | `-l es` |
+| `--task-granularity <mode>` | Task file granularity for delegated execution (`standard`, `atomic-fast`) | `--task-granularity atomic-fast` |
 | `-y, --yes` | Automatically confirm updating existing skills | `-y` |
 
 ---
@@ -143,6 +144,8 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.35.0**:
+  - **Atomic Task Granularity for Fast Executor Models (`--task-granularity`)**: Added optional `taskGranularity: "standard" | "atomic-fast"` setting across CLI flag, interactive wizard, `.grooveskills/config.json` persistence, `update` preservation/override, and `status` output, injecting clean-session atomic subtask directives into `AGENTS.md`, `CLAUDE.md`, `_template.md`, `groove-harness`, and `odd-ai`.
 - **v1.34.1**:
   - **Fix `groove-harness/SKILL.md` YAML Frontmatter**: Restored clean YAML frontmatter delimiters in `skills/groove-harness/SKILL.md` so IDE skill loaders parse `groove-harness` cleanly.
 - **v1.34.0**:
@@ -151,8 +154,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
   - **React Native (NativeWind) & Rust GPUI (`gpui.rs`)**: Added `react-native-architecture`, `react-native-nativewind`, `gpui-architecture`, and `gpui-ui-layout` skills, upgraded `agents/react-native.md` for NativeWind v4+, added `agents/rust-gpui.md` (`Rust-GPUI`), and wired `Cargo.toml` `gpui` auto-detection + Cargo onboarding.
 - **v1.32.0**:
   - **No HTML `<table>` for Listing Items — Compact Grid Item Rows**: Added universal UI rule across `frontend-design`, `nextjs-architecture`, `react-core`, and `best-practices` banning HTML `<table>` for entity lists in favor of `<div>`/`View` CSS Grid `ItemGroup`/`Item` rows (`<= 3` columns, `<= 2` rows, minimal padding).
-- **v1.31.2**:
-  - **Paginated Grouped Skills Selector & Clean Labels**: Replaced non-paginated `groupMultiselect` with a viewport-paginated `GroupMultiSelectPrompt` (`@clack/core`), eliminating terminal ghosting/duplication, adding a clear `❯` cursor indicator, and removing all gray parenthesized `hint` text.
 
 ---
 

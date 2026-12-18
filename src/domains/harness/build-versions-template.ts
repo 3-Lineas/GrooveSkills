@@ -5,6 +5,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.35.0]
+- **Atomic Task Granularity for Fast Executor Models (\`--task-granularity\`)**: Added optional \`taskGranularity: "standard" | "atomic-fast"\` setting (CLI flag, interactive wizard prompt, \`.grooveskills/config.json\` persistence, \`update\` preservation/override, and \`status\` output) that injects clean-session atomic subtask directives into \`AGENTS.md\`, \`CLAUDE.md\`, \`_template.md\`, \`groove-harness\`, and \`odd-ai\` when enabled.
+
+---
+
 ## [v1.34.1]
 - **Fix \`groove-harness/SKILL.md\` YAML Frontmatter**: Restored clean YAML frontmatter delimiters (\`---\`) in \`skills/groove-harness/SKILL.md\` so IDE skill loaders parse \`groove-harness\` cleanly.
 

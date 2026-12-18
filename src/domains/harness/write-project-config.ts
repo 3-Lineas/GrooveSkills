@@ -2,8 +2,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { getProjectConfigPath } from "@/domains/project-store/project-paths";
 import { safeWriteFileSync } from "@/domains/fs/safe-file-writer";
 import { resolveGrooveSkillsVersion } from "@/domains/harness/resolve-grooveskills-version";
+import { parseTaskGranularity } from "@/domains/harness/parse-task-granularity";
 import type { InstallTransaction } from "@/domains/fs/install-transaction";
-import type { GrooveSkillsConfig, ProjectLanguage } from "@/types/harness.types";
+import type { GrooveSkillsConfig, ProjectLanguage, TaskGranularity } from "@/types/harness.types";
 import type { AgentId } from "@/types/agent.types";
 
 interface ParsedConfigState {
@@ -13,6 +14,7 @@ interface ParsedConfigState {
   harness: boolean;
   language?: ProjectLanguage;
   bitacoraLanguage?: ProjectLanguage;
+  taskGranularity?: TaskGranularity;
 }
 
 function readExistingConfig(configPath: string): ParsedConfigState {
@@ -41,6 +43,7 @@ function readExistingConfig(configPath: string): ParsedConfigState {
         typeof parsed.bitacoraLanguage === "string"
           ? (parsed.bitacoraLanguage as ProjectLanguage)
           : undefined,
+      taskGranularity: parseTaskGranularity(parsed.taskGranularity),
     };
   } catch {
     return fallback;
@@ -57,7 +60,8 @@ export function writeProjectConfig(
   skillsToRemove: string[] = [],
   newAgentProfiles: string[] = [],
   agentProfilesToRemove: string[] = [],
-  bitacoraLanguage?: ProjectLanguage
+  bitacoraLanguage?: ProjectLanguage,
+  taskGranularity?: TaskGranularity
 ): string {
   const configPath = getProjectConfigPath(targetPath);
   if (transaction) {
@@ -78,13 +82,18 @@ export function writeProjectConfig(
   const resolvedLanguage = language ?? existing.language ?? "es";
   const resolvedBitacoraLanguage =
     bitacoraLanguage ?? existing.bitacoraLanguage ?? resolvedLanguage;
+  const resolvedTaskGranularity = taskGranularity ?? existing.taskGranularity ?? "standard";
   const isHarnessActive = existing.harness || harnessEnabled;
 
   const config: GrooveSkillsConfig = {
     version: resolveGrooveSkillsVersion(),
     harness: isHarnessActive,
     ...(isHarnessActive
-      ? { language: resolvedLanguage, bitacoraLanguage: resolvedBitacoraLanguage }
+      ? {
+          language: resolvedLanguage,
+          bitacoraLanguage: resolvedBitacoraLanguage,
+          taskGranularity: resolvedTaskGranularity,
+        }
       : {}),
     agents: mergedAgents,
     skills: mergedSkills,

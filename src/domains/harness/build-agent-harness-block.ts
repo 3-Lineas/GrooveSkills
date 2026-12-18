@@ -1,14 +1,17 @@
-import type { ProjectLanguage } from "@/types/harness.types";
+import type { ProjectLanguage, TaskGranularity } from "@/types/harness.types";
 import { SUPPORTED_LANGUAGES } from "@/domains/harness/harness-languages";
 import { resolveGrooveSkillsVersion } from "@/domains/harness/resolve-grooveskills-version";
+import { buildAtomicTaskDirective } from "@/domains/harness/build-atomic-task-directive";
 
 export function buildAgentHarnessBlock(
   language: ProjectLanguage = "es",
   version: string = resolveGrooveSkillsVersion(),
-  bitacoraLanguage: ProjectLanguage = language
+  bitacoraLanguage: ProjectLanguage = language,
+  taskGranularity: TaskGranularity = "standard"
 ): string {
   const languageConfig = SUPPORTED_LANGUAGES[language];
   const bitacoraLanguageConfig = SUPPORTED_LANGUAGES[bitacoraLanguage];
+  const atomicTaskDirective = buildAtomicTaskDirective(taskGranularity);
 
   return `<!-- grooveskills:harness:start -->
 # GrooveSkills Harness — Agent Rules & Memory
@@ -27,7 +30,7 @@ This project uses the **GrooveSkills Harness** (\`v${version}\`) located in \`.g
 - **Authorize & Explore**: Follow the 7-step ODD protocol (Authorize, Explore, Resolve, Classify, Track & Hypothesize, Execute, Verify).
 - **Lane 1 (Answer)**: Explanations, audits, or questions. Read-only; write zero code.
 - **Lane 2 (Task)**: Direct implementation. Declare Outcome Hypothesis and checklist in \`.grooveskills/memory/tasks/YY-MM-DD-<slug>.md\` (e.g. \`26-11-08-auth-flow.md\`). Maintain chronological order; if any task files do not follow this pattern, correct them. Only check off tasks with observed evidence under \`Evidence\` (including Post-Task Security Gate on trust boundary changes).
-- **Lane 3 (Spec)**: Ambiguous or high-impact architecture. Clarify and validate the spec in \`.grooveskills/memory/tasks/YY-MM-DD-<slug>.md\` before writing code.
+- **Lane 3 (Spec)**: Ambiguous or high-impact architecture. Clarify and validate the spec in \`.grooveskills/memory/tasks/YY-MM-DD-<slug>.md\` before writing code.${atomicTaskDirective}
 - **Task Compaction Rule (Daily & Monthly)**:
   - **Daily (previous days in current month)**: When starting a new day, compact all \`YY-MM-DD-<slug>.md\` files from previous days (\`YY-MM-DD < today\`) into one file per day (\`.grooveskills/memory/tasks/YY-MM-DD.md\`, e.g. \`26-12-16.md\`) and delete the source \`YY-MM-DD-<slug>.md\` files for those days.
   - **Monthly (previous months)**: When in a new month, compact all \`YY-MM-DD-<slug>.md\` and \`YY-MM-DD.md\` files from any previous month (\`YY-MM < currentMonth\`) into one file per month (\`.grooveskills/memory/tasks/YY-MM.md\`, e.g. \`26-11.md\`, organized by \`## YYYY-MM-DD\` sections in reverse chronological order) and delete those compacted daily/task files.

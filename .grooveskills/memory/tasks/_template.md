@@ -5,8 +5,8 @@ createdAt: ${CURRENT_DATE}
 
 # Feature / Task Title
 
-## Intent
-Describe what changes are being made and why they are necessary.
+## Outcome Hypothesis
+By [Output / Technical Change], [Outcome / Verifiable Behavior] will occur, proven by [Evidence / Test / Build Command].
 
 ## Scope
 - In scope:
@@ -15,9 +15,10 @@ Describe what changes are being made and why they are necessary.
 ## Checklist
 - [ ] Task 1: (Define expected observed proof)
 - [ ] Task 2: (Define expected observed proof)
+- [ ] Post-Task Security Gate: If trust boundaries or agent rules were modified, verify defenses and integrity.
 
 ## Evidence
-- Observed test/typecheck/build commands or runtime outputs proving completion.
+- Observed test/typecheck/build commands, runtime outputs, or security gate receipts.
 
 ## Next
 - Next concrete step if interrupted.

@@ -11,6 +11,7 @@ import {
   resolveLanguageSelection,
   resolveOverwriteConfirmation,
 } from "@/domains/ui/ui-resolvers";
+import { resolveTaskGranularitySelection } from "@/domains/ui/resolve-task-granularity-selection";
 import { installSkills } from "@/domains/installer/install-orchestrator";
 import { formatOnboardingPrompt } from "@/domains/ui/render-onboarding-prompt";
 import { formatUpdatePrompt } from "@/domains/ui/render-update-prompt";
@@ -20,10 +21,12 @@ import { resolveGrooveSkillsVersion } from "@/domains/harness/resolve-grooveskil
 import { InstallTransactionError } from "@/errors/install-transaction-error";
 import type { ProjectContext } from "@/types/context.types";
 import type { AgentId } from "@/types/agent.types";
+import type { TaskGranularity } from "@/types/harness.types";
 
 export async function runInteractiveUi(
   context: ProjectContext,
-  forceOnboarding: boolean = false
+  forceOnboarding: boolean = false,
+  overrideTaskGranularity?: TaskGranularity
 ): Promise<void> {
   console.log(renderBanner());
   prompts.intro(
@@ -135,6 +138,11 @@ export async function runInteractiveUi(
     context.configuredBitacoraLanguage
   );
 
+  const selectedTaskGranularity = await resolveTaskGranularitySelection(
+    context.configuredTaskGranularity,
+    overrideTaskGranularity
+  );
+
   const forceOverwrite = await resolveOverwriteConfirmation(
     context.targetPath,
     selectedSkillIds,
@@ -154,6 +162,7 @@ export async function runInteractiveUi(
       detectedDependencies: context.detectedDependencies,
       language: selectedLanguage,
       bitacoraLanguage: selectedBitacoraLanguage,
+      taskGranularity: selectedTaskGranularity,
       forceOnboarding,
       skillsToRemove,
       selectedAgentProfileIds,
@@ -189,6 +198,7 @@ export async function runInteractiveUi(
           ]
         : []),
       `Target agents: ${formattedConfiguredAgents}`,
+      `Task granularity: ${selectedTaskGranularity}`,
       `GrooveSkills Harness: ${harnessStatus}`,
       ...formatReplacedFileNotes(installResult.replacedFiles).map((note) =>
         wrapText(note, safeMaxWidth)

@@ -109,11 +109,11 @@ export async function installSkills(options: InstallOptions): Promise<InstallRes
       detectedDependencies: options.detectedDependencies || [],
       language: options.language,
       bitacoraLanguage: options.bitacoraLanguage,
+      taskGranularity: options.taskGranularity,
       forceOnboarding: options.forceOnboarding,
       transaction,
     });
     createdFiles.push(...harnessResult.createdFiles);
-
     const agentProfilesToRemove = options.agentProfilesToRemove ?? [];
     const agentProfilesToInstall = (options.selectedAgentProfileIds ?? []).filter(
       (profileId) => !agentProfilesToRemove.includes(profileId)
@@ -168,10 +168,10 @@ export async function installSkills(options: InstallOptions): Promise<InstallRes
       skillsToRemove,
       agentProfilesToInstall,
       agentProfilesToRemove,
-      options.bitacoraLanguage
+      options.bitacoraLanguage,
+      options.taskGranularity
     );
     createdFiles.push(configPath);
-
     return {
       installedSkills: skillsToInstall,
       configuredAgents: options.selectedAgents,
@@ -179,6 +179,7 @@ export async function installSkills(options: InstallOptions): Promise<InstallRes
       harnessInitialized: harnessResult.onboardingInitialized,
       language: options.language,
       bitacoraLanguage: options.bitacoraLanguage,
+      taskGranularity: options.taskGranularity,
       replacedFiles: transaction.getReplacedFiles(),
       removedSkills: skillsToRemove,
       installedAgentProfiles: agentProfilesToInstall,

@@ -1,5 +1,6 @@
 import picocolors from "picocolors";
 import type { ProjectContext } from "@/types/context.types";
+import type { TaskGranularity } from "@/types/harness.types";
 
 export type ProjectStatusKind =
   | "up-to-date"
@@ -16,6 +17,7 @@ export interface ProjectStatusReport {
   updateAvailable: boolean;
   harness: boolean;
   language?: string;
+  taskGranularity: TaskGranularity;
   agents: string[];
   skills: string[];
   updatedAt?: string;
@@ -116,6 +118,7 @@ export function buildProjectStatusReport(
     updateAvailable,
     harness: context.harnessExists,
     language: context.configuredLanguage,
+    taskGranularity: context.configuredTaskGranularity ?? "standard",
     agents: context.configuredAgents ?? context.detectedAgents,
     skills: context.configuredSkills ?? context.installedSkillIds,
     updatedAt: context.configuredUpdatedAt,
@@ -164,6 +167,7 @@ export function renderProjectStatus(
 
   console.log(`\nHarness:           ${report.harness ? picocolors.green("Active (.grooveskills/)") : "Inactive"}`);
   console.log(`Language:          ${report.language ?? "default (es)"}`);
+  console.log(`Task granularity:  ${report.taskGranularity}`);
   console.log(`Agents:            ${report.agents.join(", ") || "None"}`);
   console.log(`Installed skills:  ${report.skills.length} configured`);
   if (report.updatedAt) {

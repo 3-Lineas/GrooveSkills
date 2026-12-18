@@ -42,6 +42,15 @@ Every request is governed by the 7-step ODD protocol (*Authorize, Explore, Resol
   2. Present the spec to the user and request explicit confirmation.
   3. Once approved, switch to Lane 2 (Task) for outcome-driven implementation.
 
+### Atomic Executor Tasks (`taskGranularity: "atomic-fast"`)
+When `.grooveskills/config.json` sets `"taskGranularity": "atomic-fast"`, **Lane 3 (Spec)** and **Lane 2 (Task)** plans MUST split work into independent, atomic subtasks where each subtask touches **1 to 3 files max** (<200 lines each):
+1. **Target Files:** exact paths to create or modify.
+2. **Contract / Input-Output:** exact types, function signatures, or schemas (no architectural inference required).
+3. **Relevant Skills:** exact skills to read before writing code.
+4. **Verification Command:** deterministic command to validate that individual subtask (e.g., targeted test or typecheck).
+
+Each subtask is designed to execute in a **clean session** with a fast, lightweight executor model (`Gemini Helium Medium` / `Hydrogen Medium`) without carrying over planning history.
+
 ### Task Compaction Rule (Daily & Monthly)
 - **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
 - **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.

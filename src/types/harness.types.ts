@@ -2,11 +2,14 @@ import type { AgentId } from "@/types/agent.types";
 
 export type ProjectLanguage = "es" | "en" | "pt" | "it" | "fr";
 
+export type TaskGranularity = "standard" | "atomic-fast";
+
 export interface GrooveSkillsConfig {
   version: string;
   harness: boolean;
   language?: ProjectLanguage;
   bitacoraLanguage?: ProjectLanguage;
+  taskGranularity?: TaskGranularity;
   agents: AgentId[];
   skills: string[];
   agentProfiles?: string[];
@@ -20,6 +23,7 @@ export interface HarnessInstallOptions {
   detectedDependencies: string[];
   language?: ProjectLanguage;
   bitacoraLanguage?: ProjectLanguage;
+  taskGranularity?: TaskGranularity;
   forceOnboarding?: boolean;
   transaction?: import("@/domains/fs/install-transaction").InstallTransaction;
 }

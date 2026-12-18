@@ -1,4 +1,4 @@
-import type { ProjectLanguage } from "@/types/harness.types";
+import type { ProjectLanguage, TaskGranularity } from "@/types/harness.types";
 import { SUPPORTED_LANGUAGES } from "@/domains/harness/harness-languages";
 import type { ProjectOnboardingProfile } from "@/domains/harness/scan-project-onboarding";
 
@@ -119,7 +119,46 @@ By scanning dependencies, entry points, configuration manifests, and module layo
 `;
 }
 
-export function buildTaskTemplate(): string {
+export function buildTaskTemplate(taskGranularity: TaskGranularity = "standard"): string {
+  if (taskGranularity === "atomic-fast") {
+    return `---
+status: in-progress
+createdAt: \${CURRENT_DATE}
+---
+
+# Feature / Task Title
+
+## Outcome Hypothesis
+By [Output / Technical Change], [Outcome / Verifiable Behavior] will occur, proven by [Evidence / Test / Build Command].
+
+## Scope
+- In scope:
+- Out of scope:
+
+## Atomic Subtasks (Clean-Session Execution)
+
+### Subtask 1: [Concise Title]
+- [ ] Complete Subtask 1
+- **Target Files:** \`path/to/file.ts\` (create | modify)
+- **Contract / Input-Output:** exact types, signatures, or schemas
+- **Relevant Skills:** \`typescript-clean\`, \`best-practices\`
+- **Verification Command:** \`pnpm check-types\`
+
+### Subtask 2: Post-Task Security Gate
+- [ ] Complete Subtask 2
+- **Target Files:** modified trust-boundary files or agent rules
+- **Contract / Input-Output:** verify defenses and integrity
+- **Relevant Skills:** \`security-audit\`
+- **Verification Command:** \`node skills/security-audit/scripts/scan-skill-integrity.mjs\`
+
+## Evidence
+- Observed test/typecheck/build commands, runtime outputs, or security gate receipts.
+
+## Next
+- Next clean-session subtask to execute (\`Gemini Helium Medium\` / \`Hydrogen Medium\`).
+`;
+  }
+
   return `---
 status: in-progress
 createdAt: \${CURRENT_DATE}

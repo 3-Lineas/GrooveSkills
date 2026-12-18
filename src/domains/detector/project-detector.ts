@@ -5,13 +5,15 @@ import { detectDependencies } from "@/domains/detector/detect-dependencies";
 import { detectInstalledSkills } from "@/domains/detector/detect-installed-skills";
 import { detectInstalledAgentProfiles } from "@/domains/detector/detect-installed-agent-profiles";
 import { SKILL_CATALOG } from "@/domains/registry/skill-catalog";
+import { parseTaskGranularity } from "@/domains/harness/parse-task-granularity";
 import type { AgentId } from "@/types/agent.types";
 import type { ProjectContext } from "@/types/context.types";
-import type { GrooveSkillsConfig, ProjectLanguage } from "@/types/harness.types";
+import type { GrooveSkillsConfig, ProjectLanguage, TaskGranularity } from "@/types/harness.types";
 
 function readConfiguredState(targetPath: string): {
   language?: ProjectLanguage;
   bitacoraLanguage?: ProjectLanguage;
+  taskGranularity?: TaskGranularity;
   agents?: AgentId[];
   skills?: string[];
   agentProfiles?: string[];
@@ -33,6 +35,7 @@ function readConfiguredState(targetPath: string): {
       typeof parsed.bitacoraLanguage === "string"
         ? (parsed.bitacoraLanguage as ProjectLanguage)
         : undefined;
+    const taskGranularity = parseTaskGranularity(parsed.taskGranularity);
     const agents = Array.isArray(parsed.agents) ? (parsed.agents as AgentId[]) : undefined;
     const skills = Array.isArray(parsed.skills) ? (parsed.skills as string[]) : undefined;
     const agentProfiles = Array.isArray(parsed.agentProfiles)
@@ -53,6 +56,7 @@ function readConfiguredState(targetPath: string): {
     return {
       language,
       bitacoraLanguage,
+      taskGranularity,
       agents,
       skills,
       agentProfiles,
@@ -172,6 +176,7 @@ export function detectProjectContext(targetPath: string): ProjectContext {
     harnessExists,
     configuredLanguage: configuredState.language,
     configuredBitacoraLanguage: configuredState.bitacoraLanguage,
+    configuredTaskGranularity: configuredState.taskGranularity,
     configuredSkills: configuredState.skills,
     configuredAgentProfiles: configuredState.agentProfiles,
     configuredAgents: configuredState.agents,

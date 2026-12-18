@@ -28,6 +28,7 @@ import { runHarnessVersionAndBitacoraTests } from "@/domains/harness/harness-ver
 import { runOnboardingPromptRenderTests } from "@/domains/ui/render-onboarding-prompt.test";
 import { runUpdatePromptRenderTests } from "@/domains/ui/render-update-prompt.test";
 import { runCompactPreviousTasksTests } from "@/domains/harness/compact-previous-tasks.test";
+import { runTaskGranularityTests } from "@/domains/harness/task-granularity.test";
 
 console.log("▶ Starting verification suite: Defensive Permissions, Atomic Replace & Transactional Rollback...");
 
@@ -291,6 +292,9 @@ try {
 
   // 18. Test daily & monthly task compaction
   runCompactPreviousTasksTests();
+
+  // 19. Test task granularity (standard / atomic-fast)
+  await runTaskGranularityTests();
 
   console.log("\n✅ ALL RESILIENCE, ATOMIC REPLACE, AND ROLLBACK TESTS PASSED.");
 } finally {
