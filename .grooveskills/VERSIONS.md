@@ -4,6 +4,139 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.34.0]
+- **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across `buildAgentHarnessBlock`, `groove-harness`, `odd-ai`, and all specialized agent profiles (`YY-MM-DD.md` for previous days in the current month, `YY-MM.md` for previous months, preserving `## Carry-Over (Pending)` for unfinished tasks and deleting compacted source files), plus automatic `compactPreviousTasks()` execution inside `installHarness()`.
+
+---
+
+## [v1.33.0]
+- **React Native (NativeWind) & Rust GPUI Skills + Agent Profiles**: Added `react-native-architecture`, `react-native-nativewind`, `gpui-architecture`, and `gpui-ui-layout` skills under `Frameworks & UI`, upgraded `agents/react-native.md` with NativeWind v4+ as primary styling standard, added `agents/rust-gpui.md` (`Rust-GPUI`), added `Cargo.toml` `gpui` auto-detection + Cargo onboarding, and excluded web-only skills on native-only React Native repos.
+
+---
+
+## [v1.32.0]
+- **No HTML `<table>` for Listing Items — Compact Grid Item Rows**: Added universal UI rule across `frontend-design`, `nextjs-architecture`, `react-core`, and `best-practices` banning HTML `<table>` for entity lists in favor of `<div>`/`View` CSS Grid `ItemGroup`/`Item` rows (`<= 3` columns, `<= 2` rows, minimal padding).
+
+---
+
+## [v1.31.2]
+- **Paginated Grouped Skills Selector & Clean Labels**: Replaced non-paginated `groupMultiselect` with a viewport-paginated `GroupMultiSelectPrompt` (`@clack/core`), eliminating terminal ghosting/duplication, adding a clear `❯` cursor indicator, and removing all gray parenthesized `hint` text.
+
+---
+
+## [v1.31.1]
+- **Preselect New Suggested Skills on Existing Projects**: Updated `promptSkills` to merge `installedSkillIds` and `suggestedSkillIds` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
+
+---
+
+## [v1.31.0]
+- **First-Principles Engineering Skill (`first-principles-engineering`)**: Added a new `Core & Methodology` skill (auto-selected by default and included in all agent profiles) with 4 modular playbooks: extreme performance redesigns (100x), radical codebase simplification, bug-history property-based testing, and implicit invariant proofs/counterexamples.
+
+---
+
+## [v1.30.1]
+- **Strict English & Concise Agent Responses**: Enforced that all agent chat replies must be in English and concise (exceptions: end-user UI copy in project code and daily bitacora), and removed non-English onboarding/update prompts.
+
+---
+
+## [v1.30.0]
+- **English-First Policy & Concise Output Protocol**: Enforced English-only technical artifacts, code, plans, walkthroughs, and internal docs (exceptions: user communication and daily bitacora), plus the Concise Output & Artifacts Protocol in `AGENTS.md`/`CLAUDE.md`.
+- **Dual Language Selection (User + Bitacora)**: Added `bitacoraLanguage` prompt on install/update (user language vs English, auto-skipped if user language is `en`), persisted in `.grooveskills/config.json`.
+
+---
+
+## [v1.29.0]
+- **Mobile Agent Profiles (`React-Native`, `Flutter`)**: Added `react-native` (Expo Router, TypeScript, Valibot, optional NativeWind, Zustand & `@3lineas/groovepack`) and `flutter` (Dart 3.x, Riverpod, GoRouter, optional Flutter UI & explicit custom color palette without Material shaders) to `AGENT_PROFILE_CATALOG` with automatic stack detection.
+
+---
+
+## [v1.34.0]
+- **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across `buildAgentHarnessBlock`, `groove-harness`, `odd-ai`, and all specialized agent profiles (`YY-MM-DD.md` for previous days in the current month, `YY-MM.md` for previous months, preserving `## Carry-Over (Pending)` for unfinished tasks and deleting compacted source files), plus automatic `compactPreviousTasks()` execution inside `installHarness()`.
+
+---
+
+## [v1.33.0]
+- **React Native (NativeWind) & Rust GPUI Skills + Agent Profiles**: Added `react-native-architecture`, `react-native-nativewind`, `gpui-architecture`, and `gpui-ui-layout` skills under `Frameworks & UI`, upgraded `agents/react-native.md` with NativeWind v4+ as primary styling standard, added `agents/rust-gpui.md` (`Rust-GPUI`), added `Cargo.toml` `gpui` auto-detection + Cargo onboarding, and excluded web-only skills on native-only React Native repos.
+
+---
+
+## [v1.32.0]
+- **No HTML `<table>` for Listing Items — Compact Grid Item Rows**: Added universal UI rule across `frontend-design`, `nextjs-architecture`, `react-core`, and `best-practices` banning HTML `<table>` for entity lists in favor of `<div>`/`View` CSS Grid `ItemGroup`/`Item` rows (`<= 3` columns, `<= 2` rows, minimal padding).
+
+---
+
+## [v1.31.2]
+- **Paginated Grouped Skills Selector & Clean Labels**: Replaced non-paginated `groupMultiselect` with a viewport-paginated `GroupMultiSelectPrompt` (`@clack/core`), eliminating terminal ghosting/duplication, adding a clear `❯` cursor indicator, and removing all gray parenthesized `hint` text.
+
+---
+
+## [v1.31.1]
+- **Preselect New Suggested Skills on Existing Projects**: Updated `promptSkills` to merge `installedSkillIds` and `suggestedSkillIds` so newly added default/stack-suggested skills appear preselected alongside already-installed skills.
+
+---
+
+## [v1.31.0]
+- **First-Principles Engineering Skill (`first-principles-engineering`)**: Added a new `Core & Methodology` skill (auto-selected by default and included in all agent profiles) with 4 modular playbooks: extreme performance redesigns (100x), radical codebase simplification, bug-history property-based testing, and implicit invariant proofs/counterexamples.
+
+---
+
+## [v1.30.1]
+- **Strict English & Concise Agent Responses**: Enforced that all agent chat replies must be in English and concise (exceptions: end-user UI copy in project code and daily bitacora), and removed non-English onboarding/update prompts.
+
+---
+
+## [v1.30.0]
+- **English-First Policy & Concise Output Protocol**: Enforced English-only technical artifacts, code, plans, walkthroughs, and internal docs (exceptions: user communication and daily bitacora), plus the Concise Output & Artifacts Protocol in `AGENTS.md`/`CLAUDE.md`.
+- **Dual Language Selection (User + Bitacora)**: Added `bitacoraLanguage` prompt on install/update (user language vs English, auto-skipped if user language is `en`), persisted in `.grooveskills/config.json`.
+
+---
+
+## [v1.29.0]
+- **Mobile Specialized Agent Profiles (`React-Native`, `Flutter`)**: Added `agents/react-native.md` (Expo / Expo Router, TypeScript, Valibot, optional recommended NativeWind, Zustand & `@3lineas/groovepack`) and `agents/flutter.md` (Dart 3.x, Riverpod `Notifier`/`AsyncNotifier`, GoRouter, optional recommended Flutter UI, and explicit custom color palette without Material Design `ColorScheme.fromSeed` / tonal shaders), with automatic project detection in `project-detector.ts`.
+
+---
+
+## [v1.27.1]
+- **Strict `useEffect` Prohibition & Inline Derived State**: Added Golden Rule #11 in `best-practices`, Golden Rule #8 + Before/After `const` derived-state example in `react-core`, and reinforced `react-advanced` and `react-create-page` to strictly forbid `useEffect` by default (deriving state inline with `const`, running logic in event handlers, and reserving `useEffect` solely as a last resort for external systems).
+
+---
+
+## [v1.27.0]
+- **Modern Web Guidance (`modern-web-guidance`)**: Added Google Chrome's `modern-web-guidance` skill under `Frameworks & UI` combining the live `pnpx modern-web-guidance@latest` catalog (200+ Baseline-verified HTML, CSS, CWV, and client JS guides) with 2 offline local references (`modern-web-primitives-and-baseline.md`, `grooveskills-web-adaptation.md`) enforcing zero `as any`, SSR guards, and `useId()`.
+- **Web Auto-Detection & Cross-References**: Auto-suggests `modern-web-guidance` for web frontend dependencies (`react`, `next`, `vinext`, `vue`, `svelte`, `astro`, `tailwindcss`, `vite`) and adds concise cross-references in `frontend-design` and `react-core`.
+
+---
+
+## [v1.26.0]
+- **Dart & Flutter Skills Suite (`dart-clean`, `dart-testing`, `flutter-architecture`, `flutter-ui-layout`)**: Added 4 cohesive skills with deep `references/` consolidating Google's official `dart-lang/skills` and `flutter/agent-plugins` patterns with GrooveSkills rules: strict `dart analyze`, `sealed` ADTs, `extension type const`, Primary Constructors, `package:checks`, Riverpod (`Notifier`/`AsyncNotifier`) with pure atomic Actions, `go_router`, `l10n`, adaptive layouts, and WCAG `Semantics`.
+- **Dart & Flutter Stack Detection & Onboarding**: Extended `detect-dependencies.ts`, `detect-dart-onboarding.ts`, and `scan-project-onboarding.ts` to auto-detect `pubspec.yaml` (`dart` and `flutter`), `lib/` source directories, and `dart` / `flutter` CLI commands.
+
+---
+
+## [v1.25.0]
+- **Go 1.27 Skills Suite (`go-clean`, `go-concurrency-safety`, `go-testing`)**: Added 3 Go 1.27 skills under `Languages & Testing` covering atomic actions (1 DB query/file), generic `Pipeline`, `encoding/json/v2`, `uuid.NewV7()`, `errors.AsType[*AppError]`, `log/slog`, `errgroup` + `SetLimit`, goroutine leak profiling, and 4-tier testing (`t.Context()`, `b.Loop()`, `-race` + `goleak`).
+- **Wails v3 Desktop Architecture (`wails-architecture`)**: Added unified `wails-architecture` skill under `Frameworks & UI` (mutually exclusive with `react-create-page`) enforcing pure Wails v3 APIs, thin Go bound services, IPC error sanitization, `@wailsio/runtime` events, and the GroovePack frontend bridge.
+- **Go & Wails v3 Stack Detection & Onboarding**: Extended `detect-dependencies.ts`, `project-detector.ts`, and `scan-project-onboarding.ts` to auto-detect `go.mod`, `build/config.yml`, `frontend/package.json`, `frontend/tsconfig.json`, `packageManager: "go"`, and `wails3` / `go test -race -count=1 ./...` commands.
+
+---
+
+## [v1.24.0]
+- **GroovePack `v1.6.0` Support (`serviceBinding`, `fallbackBaseUrl`, `getHeaders` & `ApiCallInput<T>`)**: Updated `groovepack-api`, `nextjs-architecture`, `groovepack-actions-and-auth.md`, and `vinext-cloudflare.md` to document the single-object `createHonoClient<AppType>(config)` signature, native Cloudflare Service Binding support (`serviceBinding` + `fallbackBaseUrl`), per-request `getHeaders`, and direct `Promise` support in `apiAction` (`ApiCallInput<T>`).
+
+---
+
+## [v1.23.0]
+- **Dedicated `GroovePack` Category & 4 Modular Skills**: Added `category` to `SkillMetadata`, grouped `prompts.groupMultiselect` in the CLI wizard, and introduced 4 dedicated skills (`groovepack-errors`, `groovepack-pipeline`, `groovepack-api`, `groovepack-logger`) auto-suggested when `@3lineas/groovepack` is in `package.json`.
+- **GroovePack `v1.5.0` Support (`createAppError` & 3-Mode `apiAction`)**: Replaced manual `src/errors/app-error.ts` templates with `@3lineas/groovepack/errors` (`createAppError` / `AppError`), documented the 3 `apiAction` modes (`ActionResponse<T>`, `fallback`, `throwOnError: true`), and fixed 3-argument `logger.*` calls and invalid `RestApiClient` generics across skills.
+
+---
+
+## [v1.22.0]
+- **GroovePack `v1.3.0` Package Alignment**: Updated `nextjs-architecture`, `react-create-page`, `ux-writing`, `hono`, `controller-orchestration-queues`, `error-handling-logging`, `testing-vitest`, `typescript-clean`, and `clean-architecture-ddd` to use `@3lineas/groovepack` via `pnpm add @3lineas/groovepack` and its subpath exports (`/api-action`, `/api-client`, `/api-toast`, `/logger`, `/pipeline`, `/pipeline/with-d1-transaction`, `/vite`).
+- **Complete `sonner` Removal & Direct Primitives**: Removed `sonner` / `toast.promise` in favor of `@3lineas/groovepack/api-toast` (Shadcn `@base-ui/react/toast`), replaced manual `Logger` and `withD1Transaction` templates with direct package imports, and standardized single-runtime env vars (`NEXT_PUBLIC_GROOVEPACK_*` for Next.js/Vinext or `GROOVEPACK_*` for Vite/Node/Workers).
+
+---
+
 ## [v1.21.1]
 - **Strict Onboarding Guardrails**: Removed ambiguous roadmap/priority triggers from `onboardingPrompt` across all 5 languages (`es`, `en`, `pt`, `it`, `fr`), pointed skills references to `.grooveskills/skills/`, and added explicit no-code, no-install, and mandatory stop instructions.
 - **00-onboarding.md Future Work & Static Check Rules**: Added `User Answers & Future Work Rule` forbidding `YY-MM-DD-*.md` task creation, dependency installation, or starting migrations/plans during onboarding, and conditioned static checks on already-installed dependencies.

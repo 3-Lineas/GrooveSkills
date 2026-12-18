@@ -17,6 +17,7 @@ Universal guidelines applicable to **any programming language** and **any file**
    - For Dart: `dynamic` is forbidden. Use generics or `Object`.
    - For PHP: Use strict typing (`declare(strict_types=1);`), typed properties, arguments, and return types.
    - For Rust: Explicit types and structured `Result<T, E>` / `Option<T>`.
+   - For Go: `any` / `interface{}` is forbidden in domain contracts. Use concrete structs, Newtypes, constrained generics, and explicit `error` returns.
 
 2. **Always Use Path Aliases (`@/...`)**:
    - Never use deep relative paths (`../../..`).
@@ -96,7 +97,7 @@ export function processTransaction(tx: Transaction) {
 ```ts
 // ✅ CORRECT (Direct import with alias):
 import { persistUserAction } from "@/actions/auth/persist-user.action.ts";
-import { AppError } from "@/errors/app-error.ts";
+import { AppError } from "@3lineas/groovepack/errors";
 
 // ❌ FORBIDDEN (Barrel import & relative path):
 import { persistUserAction } from "../../actions/auth";
@@ -119,3 +120,15 @@ const records = await listRecordsByCrewAction({ crewId: authenticatedUser.crewId
 // ❌ FORBIDDEN (Permissive fallback to untrusted query param to keep legacy tests green):
 const crewId = ctx.get("user")?.crewId ?? ctx.req.query("crewId");
 ```
+
+---
+
+## 5. Golden Rule #11: Derive Computed State Directly — Avoid Reactive Effect Sync
+
+Always compute derivable values directly (e.g. inline `const` during evaluation/render) instead of duplicating state and synchronizing it with reactive effects. For React projects, see **`react-core`** for the strict prohibition of `useEffect` by default (permitted only as a last resort when no other way exists to synchronize with an external system).
+
+---
+
+## 6. Golden Rule #12: No HTML `<table>` for Listing Items — Compact Grid Item Rows
+
+Never use `<table>`, `<thead>`, `<tbody>`, `<tr>`, or `<td>` to render entity lists in web UIs. Always render each list item as a `<div>` (or `View` on React Native) using CSS Grid (`role="list"` / `role="listitem"`) styled like shadcn `Item` (`ItemGroup` + `Item`), constrained to **<= 3 columns**, **<= 2 rows**, and **minimal padding** (`px-3 py-2`).

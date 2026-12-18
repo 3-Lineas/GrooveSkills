@@ -48,3 +48,8 @@ When implementing the correct, clean solution breaks existing tests, fixtures, D
 A temporary bridge or reduced scope is ONLY valid when:
 1. The user explicitly requests or approves the reduced scope.
 2. The exact boundaries, assumed security/correctness risk, and removal plan are documented in `.grooveskills/memory/tasks/YY-MM-DD-<slug>.md`.
+
+---
+
+## 5. Related Methodology
+- For extreme performance redesigns (100x), radical simplification, bug-history property-based testing, and implicit invariant proofs/counterexamples, load **`first-principles-engineering`**.

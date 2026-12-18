@@ -28,3 +28,23 @@ export interface HarnessInstallResult {
   createdFiles: string[];
   onboardingInitialized: boolean;
 }
+
+export interface CompactedTasksGroupResult {
+  periodKey: string;
+  granularity: "daily" | "monthly";
+  compactedFileName: string;
+  sourceFileNames: string[];
+  carryOverCount: number;
+}
+
+export interface ParsedTaskEntry {
+  fileName: string;
+  datePrefix: string;
+  title: string;
+  status: string;
+  outcome: string;
+  evidenceLines: string[];
+  pendingItems: string[];
+  isPreCompactedDaily: boolean;
+  rawBody: string;
+}

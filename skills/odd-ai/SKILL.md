@@ -32,6 +32,7 @@ A hybrid software engineering methodology tailored for AI coding assistants. It 
 
 ### Step 2: Explore Proportionately (.grooveskills-First)
 - Read `.grooveskills/memory/context.md`, `decisions.md`, and active tasks FIRST.
+- **Daily & Monthly Task Compaction**: When starting a new day or month, compact previous-day `YY-MM-DD-<slug>.md` files into `YY-MM-DD.md` (and previous months' `YY-MM-DD-*.md` / `YY-MM-DD.md` files into `YY-MM.md`), preserving `## Carry-Over (Pending)` for unfinished tasks and deleting the compacted source files (never touch `00-onboarding.md`, `_template.md`, or today's tasks).
 - **Zero Full-Project Re-Scanning**: Rely on the documented architecture; do NOT perform recursive directory walks on every prompt. Read only files strictly relevant to the active scope.
 
 ### Step 3: Resolve Uncertainty Early

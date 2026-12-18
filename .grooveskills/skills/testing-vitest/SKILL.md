@@ -83,7 +83,7 @@ import { Hono } from "hono";
 import { createUserRoute } from "@/routes/users/create-user.route";
 import { testDb } from "@/backend/setup";
 import type { AppContext } from "@/types/context/app-context.type";
-import type { ActionResponse } from "@/types/common/action-response.type";
+import type { ActionResponse } from "@3lineas/groovepack/api-action";
 
 describe("POST /users Route Integration", () => {
   const testApp = new Hono<AppContext>();
@@ -114,3 +114,4 @@ describe("POST /users Route Integration", () => {
 ## 4. Deep References
 
 - `./references/backend-d1-testing-pyramid.md`: Comprehensive guide for In-Memory SQLite/D1 setup and test matrices.
+- **`first-principles-engineering`** (`./references/bug-to-property-testing.md`): Property-Based Testing (`fast-check`) and bug-history invariant coverage.

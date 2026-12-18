@@ -1,11 +1,29 @@
+### Task Compaction Rule (Daily & Monthly)
+- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
+- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
+- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
+- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
+
 ---
 name: groove-harness
 description: Lightweight project harness, context memory, and ODD 3-lane task execution (Answer, Task, Spec) for AI coding agents.
+### Task Compaction Rule (Daily & Monthly)
+- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
+- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
+- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
+- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
+
 ---
 
 # GrooveSkills Harness — Project Control Plane
 
 A lightweight, non-intrusive harness living entirely within `.grooveskills/`. It gives agents persistent project memory, clear architectural boundaries, and a disciplined Organic & Outcome-Driven (ODD) 3-lane execution flow.
+
+### Task Compaction Rule (Daily & Monthly)
+- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
+- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
+- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
+- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
 
 ---
 
@@ -13,7 +31,7 @@ A lightweight, non-intrusive harness living entirely within `.grooveskills/`. It
 - **First Step**: On every turn, prompt, or interaction, the agent MUST immediately read `.grooveskills/` FIRST:
   1. `.grooveskills/memory/context.md` (project stack, architecture map, conventions, commands).
   2. `.grooveskills/memory/decisions.md` (ADRs & architectural decisions).
-  3. Active task records in `.grooveskills/memory/tasks/`.
+  3. Active task records in `.grooveskills/memory/tasks/` (if files from previous days or months exist, run **Task Compaction (Daily & Monthly)** before starting new tasks).
 - **Zero Full-Project Re-Scanning**: DO NOT perform broad scans of the entire workspace, recursive directory walks, or full codebase inspections on every interaction. The architecture and conventions are already documented in `.grooveskills/`. Inspect only specific files needed for the task at hand.
 
 ---
@@ -42,6 +60,12 @@ Every request is governed by the 7-step ODD protocol (*Authorize, Explore, Resol
   2. Present the spec to the user and request explicit confirmation.
   3. Once approved, switch to Lane 2 (Task) for outcome-driven implementation.
 
+### Task Compaction Rule (Daily & Monthly)
+- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
+- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
+- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
+- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
+
 ---
 
 ## 3. Daily Bitacora (`.grooveskills/bitacora/YYYY-MM.md`)
@@ -65,8 +89,14 @@ Every request is governed by the 7-step ODD protocol (*Authorize, Explore, Resol
 - **`.grooveskills/memory/context.md`**: Stores project stack, architectural patterns, conventions, and key commands. Read this when starting work on a domain; update it when new dependencies or architectural standards are introduced.
 - **`.grooveskills/memory/decisions.md`**: An append-only Architecture Decision Record (ADR). Log significant technical decisions (`Date`, `Context`, `Decision`, `Consequences`).
 - **`.grooveskills/memory/tasks/00-onboarding.md`**: Initial onboarding task. If `status: pending`, complete its checklist to enrich `context.md` and `decisions.md`, set status to `completed`, summarize what was documented, and stop to wait for user instructions. During onboarding, ONLY edit `context.md`, `decisions.md`, `00-onboarding.md`, and `bitacora/`; NEVER install dependencies, create `YY-MM-DD-*.md` tasks, or start implementing features or migrations mentioned in Q&A answers.
-- **`.grooveskills/memory/tasks/`**: Individual feature records holding outcome hypotheses, checklists, and observed proof.
+- **`.grooveskills/memory/tasks/`**: Individual active feature records (`YY-MM-DD-<slug>.md`), compacted daily summaries (`YY-MM-DD.md`), and compacted monthly summaries (`YY-MM.md`) holding outcome hypotheses, checklists, carry-over items, and observed proof.
 - **`.grooveskills/bitacora/`**: Monthly markdown summaries for daily developer progress tracking.
+
+### Task Compaction Rule (Daily & Monthly)
+- **Daily (previous days in current month)**: When starting a new day, compact all `YY-MM-DD-<slug>.md` files from previous days (`YY-MM-DD < today`) into one file per day (`.grooveskills/memory/tasks/YY-MM-DD.md`, e.g. `26-12-16.md`) and delete the source `YY-MM-DD-<slug>.md` files for those days.
+- **Monthly (previous months)**: When in a new month, compact all `YY-MM-DD-<slug>.md` and `YY-MM-DD.md` files from any previous month (`YY-MM < currentMonth`) into one file per month (`.grooveskills/memory/tasks/YY-MM.md`, e.g. `26-11.md`, organized by `## YYYY-MM-DD` sections in reverse chronological order) and delete those compacted daily/task files.
+- **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified `Evidence` receipts. If any compacted task had `in-progress` or `pending` items, preserve them under `## Carry-Over (Pending)` (and create a new today `YY-MM-DD-<slug>.md` when resuming that work).
+- **Protected Files**: Never compact or delete `00-onboarding.md`, `_template.md`, today's active tasks, or already-compacted `YY-MM.md` files.
 
 ---
 

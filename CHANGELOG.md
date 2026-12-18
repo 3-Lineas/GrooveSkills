@@ -4,6 +4,8 @@ All notable changes to `@3lineas/grooveskills` are documented in this file.
 
 For project-level version notes installed in your repository, see `.grooveskills/VERSIONS.md`.
 
+- **v1.34.0**:
+  - **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across `buildAgentHarnessBlock`, `groove-harness`, `odd-ai`, and all specialized agent profiles (`YY-MM-DD.md` for previous days in the current month, `YY-MM.md` for previous months, preserving `## Carry-Over (Pending)` and deleting compacted source files), plus automatic `compactPreviousTasks()` execution inside `installHarness()`.
 - **v1.33.0**:
   - **React Native (NativeWind) & Rust GPUI (`gpui.rs`)**: Added `react-native-architecture`, `react-native-nativewind`, `gpui-architecture`, and `gpui-ui-layout` skills, upgraded `agents/react-native.md` for NativeWind v4+, added `agents/rust-gpui.md` (`Rust-GPUI`), and wired `Cargo.toml` `gpui` auto-detection + Cargo onboarding.
 - **v1.32.0**:

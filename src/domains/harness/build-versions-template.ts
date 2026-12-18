@@ -5,6 +5,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.34.0]
+- **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across \`buildAgentHarnessBlock\`, \`groove-harness\`, \`odd-ai\`, and all specialized agent profiles (\`YY-MM-DD.md\` for previous days in the current month, \`YY-MM.md\` for previous months, preserving \`## Carry-Over (Pending)\` for unfinished tasks and deleting compacted source files), plus automatic \`compactPreviousTasks()\` execution inside \`installHarness()\`.
+
+---
+
 ## [v1.33.0]
 - **React Native (NativeWind) & Rust GPUI Skills + Agent Profiles**: Added \`react-native-architecture\`, \`react-native-nativewind\`, \`gpui-architecture\`, and \`gpui-ui-layout\` skills under \`Frameworks & UI\`, upgraded \`agents/react-native.md\` with NativeWind v4+ as primary styling standard, added \`agents/rust-gpui.md\` (\`Rust-GPUI\`), added \`Cargo.toml\` \`gpui\` auto-detection + Cargo onboarding, and excluded web-only skills on native-only React Native repos.
 
@@ -43,6 +48,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ## [v1.29.0]
 - **Mobile Agent Profiles (\`React-Native\`, \`Flutter\`)**: Added \`react-native\` (Expo Router, TypeScript, Valibot, optional NativeWind, Zustand & \`@3lineas/groovepack\`) and \`flutter\` (Dart 3.x, Riverpod, GoRouter, optional Flutter UI & explicit custom color palette without Material shaders) to \`AGENT_PROFILE_CATALOG\` with automatic stack detection.
+
+---
+
+## [v1.34.0]
+- **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across \`buildAgentHarnessBlock\`, \`groove-harness\`, \`odd-ai\`, and all specialized agent profiles (\`YY-MM-DD.md\` for previous days in the current month, \`YY-MM.md\` for previous months, preserving \`## Carry-Over (Pending)\` for unfinished tasks and deleting compacted source files), plus automatic \`compactPreviousTasks()\` execution inside \`installHarness()\`.
 
 ---
 

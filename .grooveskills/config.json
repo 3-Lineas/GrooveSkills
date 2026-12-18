@@ -1,7 +1,8 @@
 {
-  "version": "1.22.0",
+  "version": "1.34.0",
   "harness": true,
   "language": "es",
+  "bitacoraLanguage": "es",
   "agents": [
     "antigravity",
     "claude",
@@ -37,5 +38,5 @@
     "react-create-page",
     "frontend-design"
   ],
-  "updatedAt": "2026-11-13T18:39:00.955Z"
+  "updatedAt": "2026-12-18T14:35:18.215Z"
 }

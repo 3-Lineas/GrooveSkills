@@ -27,6 +27,7 @@ import { runRemoveSkillsTests } from "@/domains/installer/remove-skills.test";
 import { runHarnessVersionAndBitacoraTests } from "@/domains/harness/harness-version-and-bitacora.test";
 import { runOnboardingPromptRenderTests } from "@/domains/ui/render-onboarding-prompt.test";
 import { runUpdatePromptRenderTests } from "@/domains/ui/render-update-prompt.test";
+import { runCompactPreviousTasksTests } from "@/domains/harness/compact-previous-tasks.test";
 
 console.log("▶ Starting verification suite: Defensive Permissions, Atomic Replace & Transactional Rollback...");
 
@@ -287,6 +288,9 @@ try {
 
   // 17. Test dynamic update prompt clean rendering & VERSIONS.md
   runUpdatePromptRenderTests();
+
+  // 18. Test daily & monthly task compaction
+  runCompactPreviousTasksTests();
 
   console.log("\n✅ ALL RESILIENCE, ATOMIC REPLACE, AND ROLLBACK TESTS PASSED.");
 } finally {

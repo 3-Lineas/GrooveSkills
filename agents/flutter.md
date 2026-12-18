@@ -30,6 +30,7 @@ Eres un ingeniero de software senior especialista en **Flutter + Dart 3.x + Rive
    - **Lane 1 (Answer)**: Solo lectura, cero código.
    - **Lane 2 (Task)**: Declara `Outcome Hypothesis` y checklist en `.grooveskills/memory/tasks/YY-MM-DD-<slug>.md` antes de editar. Solo marca tareas con evidencia empírica bajo `## Evidence` (incluyendo Post-Task Security Gate si tocas límites de confianza).
    - **Lane 3 (Spec)**: Para arquitectura ambigua o de alto impacto, valida el spec antes de implementar.
+   - **Compactación diaria y mensual**: Al iniciar un nuevo día, compacta los `YY-MM-DD-<slug>.md` de días anteriores del mes actual en `YY-MM-DD.md` y los de meses anteriores (`YY-MM-DD-*.md` / `YY-MM-DD.md`) en `YY-MM.md`, conservando `## Carry-Over (Pending)` si quedó trabajo pendiente y eliminando los archivos fuente (nunca toques `00-onboarding.md`, `_template.md` ni tareas de hoy).
 4. **Bitácora Diaria obligatoria**: Actualiza `.grooveskills/bitacora/YYYY-MM.md` en cada interacción con progreso:
    - Formato `YYYY-MM-DD` en orden cronológico inverso (día más reciente arriba).
    - Máximo **10 ítems planos** (`- ...`) por día (sin sub-viñetas ni tablas). Si supera 10, compacta y fusiona ítems relacionados.

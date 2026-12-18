@@ -15,6 +15,7 @@ import {
 import { buildVersionsTemplate } from "@/domains/harness/build-versions-template";
 import { scanProjectOnboarding } from "@/domains/harness/scan-project-onboarding";
 import { normalizeTaskFileNames } from "@/domains/harness/normalize-task-filenames";
+import { compactPreviousTasks } from "@/domains/harness/compact-previous-tasks";
 import { upsertAgentInstructions } from "@/domains/harness/upsert-agent-instructions";
 import { safeWriteFileSync } from "@/domains/fs/safe-file-writer";
 import type { InstallTransaction } from "@/domains/fs/install-transaction";
@@ -101,6 +102,7 @@ export function installHarness(options: HarnessInstallOptions): HarnessInstallRe
   }
 
   normalizeTaskFileNames(tasksDir, transaction);
+  compactPreviousTasks(tasksDir, undefined, transaction);
 
   const instructions = upsertAgentInstructions(
     options.targetPath,

@@ -19,7 +19,7 @@ This project uses the **GrooveSkills Harness** (\`v${version}\`) located in \`.g
 - **First Step**: On EVERY turn or prompt, the agent MUST immediately read \`.grooveskills/\` FIRST:
   1. \`.grooveskills/memory/context.md\` (project architecture, conventions, and scripts).
   2. \`.grooveskills/memory/decisions.md\` (agreed architectural decisions & ADRs).
-  3. Active tasks in \`.grooveskills/memory/tasks/\`.
+  3. Active tasks in \`.grooveskills/memory/tasks/\`. If task files from previous days or months exist, run **Task Compaction (Daily & Monthly)** before starting new tasks.
 - **Zero Full-Project Re-Scanning**: DO NOT re-scan the entire codebase, file tree, or directory structure on every interaction. The architecture and conventions are already indexed in \`.grooveskills/\`. Read only the specific target files needed for the active task.
 
 ## 2. Three-Lane ODD Protocol
@@ -28,6 +28,11 @@ This project uses the **GrooveSkills Harness** (\`v${version}\`) located in \`.g
 - **Lane 1 (Answer)**: Explanations, audits, or questions. Read-only; write zero code.
 - **Lane 2 (Task)**: Direct implementation. Declare Outcome Hypothesis and checklist in \`.grooveskills/memory/tasks/YY-MM-DD-<slug>.md\` (e.g. \`26-11-08-auth-flow.md\`). Maintain chronological order; if any task files do not follow this pattern, correct them. Only check off tasks with observed evidence under \`Evidence\` (including Post-Task Security Gate on trust boundary changes).
 - **Lane 3 (Spec)**: Ambiguous or high-impact architecture. Clarify and validate the spec in \`.grooveskills/memory/tasks/YY-MM-DD-<slug>.md\` before writing code.
+- **Task Compaction Rule (Daily & Monthly)**:
+  - **Daily (previous days in current month)**: When starting a new day, compact all \`YY-MM-DD-<slug>.md\` files from previous days (\`YY-MM-DD < today\`) into one file per day (\`.grooveskills/memory/tasks/YY-MM-DD.md\`, e.g. \`26-12-16.md\`) and delete the source \`YY-MM-DD-<slug>.md\` files for those days.
+  - **Monthly (previous months)**: When in a new month, compact all \`YY-MM-DD-<slug>.md\` and \`YY-MM-DD.md\` files from any previous month (\`YY-MM < currentMonth\`) into one file per month (\`.grooveskills/memory/tasks/YY-MM.md\`, e.g. \`26-11.md\`, organized by \`## YYYY-MM-DD\` sections in reverse chronological order) and delete those compacted daily/task files.
+  - **Content & Carry-Over**: Preserve each task's title, final status, concise outcome summary, and verified \`Evidence\` receipts. If any compacted task had \`in-progress\` or \`pending\` items, preserve them under \`## Carry-Over (Pending)\` (and create a new today \`YY-MM-DD-<slug>.md\` when resuming that work).
+  - **Protected Files**: Never compact or delete \`00-onboarding.md\`, \`_template.md\`, today's active tasks, or already-compacted \`YY-MM.md\` files.
 
 ## 3. Daily Bitacora (\`.grooveskills/bitacora/YYYY-MM.md\`)
 - **Purpose**: Maintain a daily summary of what was done so the developer can update external trackers (Jira, Trello, ClickUp, Linear).
@@ -51,7 +56,7 @@ YYYY-MM-DD
 ## 5. Memory Locations
 - Architecture context: \`.grooveskills/memory/context.md\`
 - Technical decisions (ADR): \`.grooveskills/memory/decisions.md\`
-- Active tasks & evidence: \`.grooveskills/memory/tasks/\`
+- Active tasks & compacted summaries: \`.grooveskills/memory/tasks/\` (\`YY-MM-DD-<slug>.md\` active, \`YY-MM-DD.md\` daily, \`YY-MM.md\` monthly)
 - Daily bitacora: \`.grooveskills/bitacora/\`
 
 ## 6. Strict Architectural Non-Negotiables
