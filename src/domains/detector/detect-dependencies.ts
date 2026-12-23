@@ -53,6 +53,29 @@ export function detectDependencies(targetPath: string): PackageJsonDetection {
     }
   }
 
+  const tauriCargoPath = join(targetPath, "src-tauri", "Cargo.toml");
+  const tauriConfigPath = join(targetPath, "src-tauri", "tauri.conf.json");
+  if (existsSync(tauriConfigPath)) {
+    hasManifest = true;
+    detected.add("tauri");
+    detected.add("rust");
+  }
+  if (existsSync(tauriCargoPath)) {
+    hasManifest = true;
+    detected.add("rust");
+    try {
+      const tauriCargoContent = readFileSync(tauriCargoPath, "utf-8");
+      if (/^\s*tauri\s*=|^\s*tauri\.workspace\s*=/m.test(tauriCargoContent)) {
+        detected.add("tauri");
+      }
+    } catch {
+      // Ignore read errors gracefully
+    }
+  }
+  if (detected.has("@tauri-apps/api") || detected.has("@tauri-apps/cli")) {
+    detected.add("tauri");
+  }
+
   const pyprojectPath = join(targetPath, "pyproject.toml");
   const requirementsPath = join(targetPath, "requirements.txt");
   if (existsSync(pyprojectPath) || existsSync(requirementsPath)) {

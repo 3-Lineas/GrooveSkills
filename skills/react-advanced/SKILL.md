@@ -30,8 +30,8 @@ Opinionated reference for **React 19** and **React Compiler 1.0** capabilities, 
    - Never create a new promise inline during client render (`use(fetchData())`); pass a stable promise created on the server, in a parent, or in an event/transition.
 6. **Context Architecture by Change Frequency**:
    - Native Context has no selector and bypasses `React.memo`. Never combine high-frequency state (e.g. cursor/scroll) and low-frequency state (e.g. theme/auth) in a single Context. Split contexts by update rate and memoize provider values.
-7. **Virtualize Large Lists & Split by Route**:
-   - Virtualize lists exceeding ~100 items using `@tanstack/react-virtual`.
+7. **STRICT RULE — `@tanstack/react-virtual` for Lists & Route Code-Splitting**:
+   - **Mandatory**: Render **all** data/entity lists using **`@tanstack/react-virtual`** (`useVirtualizer`). Unvirtualized `.map()` lists and alternative virtualization libraries (`react-window`, `react-virtuoso`) are **strictly forbidden**.
    - Code-split with `React.lazy` + `Suspense` at **route or heavy-feature boundaries**, avoiding micro-chunks (<10KB).
 8. **Strict RSC & `'use server'` Security Boundary**:
    - Treat `'use client'` as a **module dependency graph** boundary: props crossing into client modules must be serializable.

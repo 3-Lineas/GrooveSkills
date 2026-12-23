@@ -370,4 +370,20 @@ export const SKILL_CATALOG: SkillMetadata[] = [
     dependencies: ["gpui"],
     directoryName: "gpui-ui-layout",
   },
+  {
+    id: "tauri-architecture",
+    name: "Tauri v2 Rust Architecture",
+    description: "Tauri v2 backend architecture: thin #[tauri::command] controllers, pure atomic Actions, sanitized thiserror IPC errors, State, Channels, Emitter events, and Capabilities ACL",
+    category: "Frameworks & UI",
+    dependencies: ["tauri", "@tauri-apps/api", "@tauri-apps/cli"],
+    directoryName: "tauri-architecture",
+  },
+  {
+    id: "tauri-react-ui",
+    name: "Tauri v2 + React Frontend Architecture",
+    description: "Tauri v2 React/Vite UI: Bridge Actions (invoke + Valibot + apiAction + apiToast), listen() event hooks, mandatory @tanstack/react-virtual lists, and mockIPC tests",
+    category: "Frameworks & UI",
+    dependencies: ["tauri", "@tauri-apps/api", "@tauri-apps/cli"],
+    directoryName: "tauri-react-ui",
+  },
 ];

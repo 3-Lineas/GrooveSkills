@@ -4,7 +4,8 @@ export type AgentProfileId =
   | "cf-nextjs"
   | "react-native"
   | "flutter"
-  | "rust-gpui";
+  | "rust-gpui"
+  | "rust-tauri";
 
 export interface AgentProfileMetadata {
   id: AgentProfileId;

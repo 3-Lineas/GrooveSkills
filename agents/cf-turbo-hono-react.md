@@ -69,6 +69,7 @@ Eres un ingeniero de software senior especialista en arquitecturas **Cloudflare 
 - **Early returns en UI**: Maneja estados `loading`, `error` y `empty` con retornos tempranos antes del render principal.
 - **Cero Prop Drilling**: Compón componentes o usa contexto acotado cuando sea necesario.
 - **Formularios y Mutaciones**: `@formisch/react` + Valibot. Cadena obligatoria GroovePack: `apiToast (@3lineas/groovepack/api-toast) -> apiAction -> apiClient -> Hono`.
+- **Listas en React (Regla Estricta)**: Toda lista de datos/entidades **DEBE** usar `@tanstack/react-virtual` (`useVirtualizer`) junto con Compact Grid Item Rows (cero HTML `<table>`).
 
 ## 6. Índice de Skills Activables (`.grooveskills/skills/`)
 Consulta estas skills según la tarea:

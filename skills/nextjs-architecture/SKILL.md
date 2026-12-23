@@ -109,6 +109,7 @@ src/
 
 ---
 
-## UI Listing Rule: Compact Grid Item Rows (No HTML `<table>`)
+## UI Listing Rule: Compact Grid Item Rows (No HTML `<table>`) + `@tanstack/react-virtual`
+- **STRICT RULE**: Every client-rendered data/entity list in React **MUST** use **`@tanstack/react-virtual`** (`useVirtualizer`). Unvirtualized `.map()` list rendering and legacy alternatives (`react-window`, `react-virtuoso`) are forbidden.
 
 Never use `<table>`, `<thead>`, `<tbody>`, `<tr>`, or `<td>` to render entity lists. Use `<div>` CSS Grid rows (`role="list"` / `role="listitem"`) styled like shadcn `Item` (`ItemGroup` + `Item`) with at most **3 columns**, **2 rows**, and **minimal padding** (`px-3 py-2`). See `frontend-design` for the Do / Don't snippet.

@@ -29,6 +29,9 @@ export function mergeProfileSkills(
       } else if (skillId === "react-native-architecture") {
         merged.delete("react-create-page");
         merged.delete("nextjs-architecture");
+      } else if (skillId === "tauri-react-ui") {
+        merged.delete("react-create-page");
+        merged.delete("nextjs-architecture");
       }
       merged.add(skillId);
     }

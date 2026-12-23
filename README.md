@@ -24,7 +24,7 @@ AI coding assistants perform at their highest potential when they share your tea
 | :--- | :--- | :--- |
 | **1. Core Project Harness (`.grooveskills/`)** | Built-in project onboarding, persistent memory, and an Organic & Outcome-Driven (ODD) 3-lane workflow installed automatically. | Every session starts oriented on your stack, real scripts, ADR records, outcome hypotheses, and verified checklists. |
 | **2. Curated Architectural Skills** | Battle-tested engineering standards covering Clean Code, TypeScript 5.5+, Rust, Python, Valibot, Hono RPC, React 19, Vitest, and UX Writing. | Your AI assistant writes clean, modular, strictly typed code matching your team's conventions. |
-| **3. Specialized Agent Profiles (`agents/`)** | Ready-to-use agent personas (`CF-Turbo-Hono-Next`, `CF-Turbo-Hono-React`, `CF-Nextjs`, `React-Native`, `Flutter`, `Rust-GPUI`) with full read/write/terminal permissions, Golden Rules, and mandatory `.grooveskills/` + Bitacora workflow. | Selectable directly in Antigravity, Claude Code, and Gemini CLI (`.agents/agents/`, `.claude/agents/`, `.gemini/agents/`) and auto-preselects stack skills. |
+| **3. Specialized Agent Profiles (`agents/`)** | Ready-to-use agent personas (`CF-Turbo-Hono-Next`, `CF-Turbo-Hono-React`, `CF-Nextjs`, `React-Native`, `Flutter`, `Rust-GPUI`, `Rust-Tauri`) with full read/write/terminal permissions, Golden Rules, and mandatory `.grooveskills/` + Bitacora workflow. | Selectable directly in Antigravity, Claude Code, and Gemini CLI (`.agents/agents/`, `.claude/agents/`, `.gemini/agents/`) and auto-preselects stack skills. |
 
 ---
 
@@ -144,6 +144,8 @@ my-project/
 
 For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-depth changelog maintained automatically in every project, refer to `.grooveskills/VERSIONS.md`.
 
+- **v1.36.0**:
+  - **Rust + Tauri v2 Agent, Skills & Strict `@tanstack/react-virtual` Lists**: Added `agents/rust-tauri.md` (`Rust-Tauri`), `tauri-architecture` and `tauri-react-ui` skills with deep references, Tauri v2 stack auto-detection/onboarding, mutual exclusion with `react-create-page`/`nextjs-architecture`, and enforced `@tanstack/react-virtual` (`useVirtualizer`) as a strict rule for lists across React skills.
 - **v1.35.0**:
   - **Atomic Task Granularity for Fast Executor Models (`--task-granularity`)**: Added optional `taskGranularity: "standard" | "atomic-fast"` setting across CLI flag, interactive wizard, `.grooveskills/config.json` persistence, `update` preservation/override, and `status` output, injecting clean-session atomic subtask directives into `AGENTS.md`, `CLAUDE.md`, `_template.md`, `groove-harness`, and `odd-ai`.
 - **v1.34.1**:
@@ -152,8 +154,6 @@ For the complete release history, see [CHANGELOG.md](./CHANGELOG.md). For an in-
   - **Two-Tier Daily & Monthly Task Compaction**: Added mandatory Task Compaction Rule across harness instructions, `groove-harness`, `odd-ai`, and all specialized agent profiles (`YY-MM-DD.md` for previous days in the current month, `YY-MM.md` for previous months, preserving `## Carry-Over (Pending)` and deleting compacted source files), plus automatic `compactPreviousTasks()` execution during `installHarness()`.
 - **v1.33.0**:
   - **React Native (NativeWind) & Rust GPUI (`gpui.rs`)**: Added `react-native-architecture`, `react-native-nativewind`, `gpui-architecture`, and `gpui-ui-layout` skills, upgraded `agents/react-native.md` for NativeWind v4+, added `agents/rust-gpui.md` (`Rust-GPUI`), and wired `Cargo.toml` `gpui` auto-detection + Cargo onboarding.
-- **v1.32.0**:
-  - **No HTML `<table>` for Listing Items — Compact Grid Item Rows**: Added universal UI rule across `frontend-design`, `nextjs-architecture`, `react-core`, and `best-practices` banning HTML `<table>` for entity lists in favor of `<div>`/`View` CSS Grid `ItemGroup`/`Item` rows (`<= 3` columns, `<= 2` rows, minimal padding).
 
 ---
 

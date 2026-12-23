@@ -8,13 +8,9 @@ With the React Compiler handling fine-grained memoization, performance engineeri
 
 A list of thousands of rows mounts thousands of DOM nodes, degrading initial render and scroll responsiveness. Virtualization renders only the rows inside (and near) the viewport.
 
-### Library Comparison
+### Mandatory Library: `@tanstack/react-virtual`
 
-| Library | Character | Use when |
-|---|---|---|
-| `@tanstack/react-virtual` | Modern, headless, strongest TypeScript support; full markup control | Default choice for custom layouts and strict TypeScript projects |
-| `react-virtuoso` | Batteries-included (auto-sizing, grouping, sticky headers, chat feeds) | Rich variable-height list features out of the box |
-| `react-window` | Legacy/minimal fixed-size lists | Maintaining existing codebases |
+All React data/entity lists (including Tauri, Wails, SPAs, and Next.js client views) **MUST** use **`@tanstack/react-virtual`** (`useVirtualizer`). Alternative virtualization libraries (`react-virtuoso`, `react-window`) and raw unvirtualized `.map()` list renders are **strictly forbidden**.
 
 ```tsx
 import { useRef } from "react";
@@ -96,4 +92,4 @@ export function AnalyticsRoute() {
 | `use()` inside `try / catch` or inline client `fetch()` | Swallows Suspense signals or loops infinitely | Infinite network requests or uncaught suspense | Use Error Boundary; hoist promise creation |
 | State update after `await` in `startTransition` | Escapes transition; `isPending` ends early | Pending spinner disappears before UI updates | Re-wrap post-`await` setter in `startTransition` |
 | Manual debounce for derived renders | Fixed delay on fast/slow devices alike | Input lag on low-end devices | Use `useDeferredValue` |
-| Unvirtualized lists >100 rows | Mounts thousands of DOM nodes | Slow mount and scroll jank in Profiler | Virtualize with `@tanstack/react-virtual` |
+| Unvirtualized entity/data lists | Mounts excessive DOM nodes and violates GrooveSkills standard | Slow mount and scroll jank in Profiler | Always use `@tanstack/react-virtual` (`useVirtualizer`) |

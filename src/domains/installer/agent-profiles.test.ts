@@ -31,6 +31,12 @@ async function runAgentProfileTests(): Promise<void> {
     assert.ok(mergedRustGpui.includes("gpui-architecture"), "Should include gpui-architecture");
     assert.ok(mergedRustGpui.includes("gpui-ui-layout"), "Should include gpui-ui-layout");
 
+    const mergedRustTauri = mergeProfileSkills(["rust-tauri"], ["react-create-page", "odd-ai"]);
+    assert.ok(mergedRustTauri.includes("rust-clean"), "Should include rust-clean");
+    assert.ok(mergedRustTauri.includes("tauri-architecture"), "Should include tauri-architecture");
+    assert.ok(mergedRustTauri.includes("tauri-react-ui"), "Should include tauri-react-ui");
+    assert.ok(!mergedRustTauri.includes("react-create-page"), "Should exclude react-create-page");
+
     const mergedFlutter = mergeProfileSkills(["flutter"], ["odd-ai"]);
     assert.ok(mergedFlutter.includes("flutter-architecture"), "Should include flutter-architecture");
     assert.ok(mergedFlutter.includes("flutter-ui-layout"), "Should include flutter-ui-layout");

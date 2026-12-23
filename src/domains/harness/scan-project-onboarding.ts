@@ -130,6 +130,11 @@ function detectCommands(targetPath: string, packageManager: string): Record<stri
       commands.dev = `${runner} dev`;
     }
 
+    if (existsSync(join(targetPath, "src-tauri", "Cargo.toml"))) {
+      commands.rustTest = "cargo test --manifest-path src-tauri/Cargo.toml";
+      commands.rustLint = "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings";
+    }
+
     return commands;
   } catch {
     return {};

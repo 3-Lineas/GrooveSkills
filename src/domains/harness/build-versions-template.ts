@@ -5,6 +5,11 @@ This document provides a concise, structured changelog of recent GrooveSkills re
 
 ---
 
+## [v1.36.0]
+- **Rust + Tauri v2 Agent, Skills & Strict \`@tanstack/react-virtual\` Lists**: Added \`agents/rust-tauri.md\` (\`Rust-Tauri\`), \`tauri-architecture\` and \`tauri-react-ui\` skills with deep references, Tauri v2 stack auto-detection/onboarding (\`src-tauri/Cargo.toml\`, \`tauri.conf.json\`, \`@tauri-apps/api\`), mutual exclusion with \`react-create-page\`/\`nextjs-architecture\`, and enforced \`@tanstack/react-virtual\` (\`useVirtualizer\`) as a strict mandatory rule for lists across React skills.
+
+---
+
 ## [v1.35.0]
 - **Atomic Task Granularity for Fast Executor Models (\`--task-granularity\`)**: Added optional \`taskGranularity: "standard" | "atomic-fast"\` setting (CLI flag, interactive wizard prompt, \`.grooveskills/config.json\` persistence, \`update\` preservation/override, and \`status\` output) that injects clean-session atomic subtask directives into \`AGENTS.md\`, \`CLAUDE.md\`, \`_template.md\`, \`groove-harness\`, and \`odd-ai\` when enabled.
 

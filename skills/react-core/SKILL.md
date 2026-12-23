@@ -37,7 +37,8 @@ Canonical reference for React fundamentals in GrooveSkills projects: function co
    - Never mutate arrays or objects in place (`items.push()`). Always pass a new reference (`[...items, next]`).
    - Use functional updaters (`setCount((prev) => prev + step)`) whenever next state depends on previous state.
 
-7. **Stable Identity Keys in Lists**:
+7. **STRICT RULE — `@tanstack/react-virtual` for Lists & Stable Identity Keys**:
+   - **Mandatory**: Every data/entity list in React (including web SPAs, Next.js client views, Tauri, and Wails) **MUST** be rendered using **`@tanstack/react-virtual`** (`useVirtualizer`). Raw unvirtualized `.map()` list rendering and alternative libraries (`react-window`, `react-virtuoso`) are **strictly forbidden**.
    - Always provide a stable, unique `key` derived from domain identity (`item.id`), never the array index (`i`) for dynamic or reorderable lists.
 
 8. **Strictly Avoid `useEffect` by Default (Last Resort Only)**:

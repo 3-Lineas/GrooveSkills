@@ -96,6 +96,7 @@ export function detectProjectContext(targetPath: string): ProjectContext {
     ["next", "vinext", "@vinext/cloudflare"].includes(dependencyName)
   );
   const isWails = dependencies.includes("wails");
+  const isTauri = dependencies.includes("tauri");
   const isNativeOnlyReactNative =
     (dependencies.includes("react-native") || dependencies.includes("expo")) &&
     !dependencies.includes("react-dom");
@@ -104,7 +105,7 @@ export function detectProjectContext(targetPath: string): ProjectContext {
     if (skill.dependencies.length === 0) {
       continue;
     }
-    if ((isNextOrVinext || isWails || isNativeOnlyReactNative) && skill.id === "react-create-page") {
+    if ((isNextOrVinext || isWails || isTauri || isNativeOnlyReactNative) && skill.id === "react-create-page") {
       continue;
     }
     if (isNativeOnlyReactNative && skill.id === "modern-web-guidance") {
@@ -152,6 +153,9 @@ export function detectProjectContext(targetPath: string): ProjectContext {
   }
   if (hasGpui) {
     suggestedAgentProfileIds.push("rust-gpui");
+  }
+  if (isTauri) {
+    suggestedAgentProfileIds.push("rust-tauri");
   }
 
   const initialAgents =

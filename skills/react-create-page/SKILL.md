@@ -12,7 +12,7 @@ Standardized architectural pattern for building maintainable, enterprise-grade R
 ## 1. Golden Architectural Rules (Non-negotiable)
 
 1. **Pure React Scope & Zero Logic in Page (`use<Domain>Page` Hook)**:
-   - This skill applies **exclusively to pure React SPAs** (Vite, SPA without Next.js or Wails). For Next.js or Vinext, use **`nextjs-architecture`**. For Wails v3 desktop applications, use **`wails-architecture`**.
+   - This skill applies **exclusively to pure React SPAs** (Vite, SPA without Next.js, Wails, or Tauri). For Next.js or Vinext, use **`nextjs-architecture`**. For Wails v3 desktop applications, use **`wails-architecture`**. For Tauri v2 desktop applications, use **`tauri-react-ui`**.
    - The main page component (`<domain>-page.tsx` or `page.tsx`) must be strictly declarative.
    - **All state, handlers, and unavoidable external-sync effects must live in a dedicated domain custom hook** (`use-<domain>-page.ts`). Avoid `useEffect` unless strictly inevitable: compute derived data inline with `const` and run interaction logic in handlers.
    - The page component only calls the hook and passes state/handlers to atomic subcomponents.
@@ -41,6 +41,8 @@ Standardized architectural pattern for building maintainable, enterprise-grade R
 9. **Mandatory Async Feedback with `apiToast` (`@3lineas/groovepack/api-toast`)**:
    - All async operations and form submissions must be wrapped in **`apiToast`** (or a configured **`createApiToast`** instance) from `@3lineas/groovepack/api-toast` backed by Shadcn Toast (`@base-ui/react/toast`).
    - Define clear `loadingMessage`, `successMessage`, and `errorMessage` properties. Never use `sonner`, `toast.promise`, manual `toast.success`/`toast.error` branching, or browser `alert()`.
+11. **STRICT RULE — `@tanstack/react-virtual` for ALL Lists**:
+    - Every data/entity list in React pages **MUST** use **`@tanstack/react-virtual`** (`useVirtualizer`) paired with Compact Grid Item Rows (zero HTML `<table>`, zero unvirtualized `.map()` lists).
 10. **Code Hygiene & Conventions**:
     - Code, identifiers, and comments strictly in English; UI copy follows target locale.
     - Mandatory `@/...` path aliases and **zero barrel files** (`index.ts`).

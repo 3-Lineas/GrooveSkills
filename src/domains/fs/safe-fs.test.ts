@@ -23,6 +23,7 @@ import { runProjectDetectorTests } from "@/domains/detector/project-detector.tes
 import { runGoAndWailsDetectorTests } from "@/domains/detector/go-wails-detector.test";
 import { runDartAndFlutterDetectorTests } from "@/domains/detector/dart-flutter-detector.test";
 import { runReactNativeAndGpuiDetectorTests } from "@/domains/detector/react-native-gpui-detector.test";
+import { runTauriDetectorTests } from "@/domains/detector/tauri-detector.test";
 import { runRemoveSkillsTests } from "@/domains/installer/remove-skills.test";
 import { runHarnessVersionAndBitacoraTests } from "@/domains/harness/harness-version-and-bitacora.test";
 import { runOnboardingPromptRenderTests } from "@/domains/ui/render-onboarding-prompt.test";
@@ -274,6 +275,7 @@ try {
   // 13c. Test Dart & Flutter stack detection & onboarding
   runDartAndFlutterDetectorTests();
   runReactNativeAndGpuiDetectorTests();
+  runTauriDetectorTests();
 
   // 13d. Test Modern Web Guidance detection & assets
   await runModernWebGuidanceDetectorTests();

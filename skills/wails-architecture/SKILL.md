@@ -58,6 +58,7 @@ Canonical architectural standard for **Wails v3 + Go 1.27 + React/Vite** desktop
    - Co-locate `components/`, `hooks/` (`use-<domain>-page.ts` + `use-<domain>-events.ts`), `schemas/` (Valibot + `@formisch/react`), `types/`, and a declarative `<domain>-page.tsx` using early returns (`<Skeleton />` / empty states).
    - Register `groovepack()` from `@3lineas/groovepack/vite` in `frontend/vite.config.ts` and configure `GROOVEPACK_LOCALE`.
    - Enforce `<200` lines per file across both Go and TypeScript.
+   - **STRICT RULE**: Every data/entity list in React desktop views **MUST** use **`@tanstack/react-virtual`** (`useVirtualizer`) paired with Compact Grid Item Rows (zero HTML `<table>`).
 
 9. **Decoupled Testing (Zero WebView in Unit Tests)**:
    - Test Go Services and atomic Actions directly via `go test -race -count=1 ./...`.

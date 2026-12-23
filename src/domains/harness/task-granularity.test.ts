@@ -23,14 +23,14 @@ export async function runTaskGranularityTests(): Promise<void> {
   strictEqual(parseTaskGranularity(null), undefined);
 
   // 2. Conditional directive in buildAgentHarnessBlock
-  const standardBlock = buildAgentHarnessBlock("es", "1.35.0", "es", "standard");
+  const standardBlock = buildAgentHarnessBlock("es", "1.36.0", "es", "standard");
   strictEqual(
     standardBlock.includes('Atomic Executor Tasks (`taskGranularity: "atomic-fast"`)'),
     false,
     "Standard harness block must omit atomic-fast directive"
   );
 
-  const atomicBlock = buildAgentHarnessBlock("es", "1.35.0", "es", "atomic-fast");
+  const atomicBlock = buildAgentHarnessBlock("es", "1.36.0", "es", "atomic-fast");
   ok(atomicBlock.includes('Atomic Executor Tasks (`taskGranularity: "atomic-fast"`)'));
   ok(atomicBlock.includes("Target Files:"));
   ok(atomicBlock.includes("Contract / Input-Output:"));
@@ -76,7 +76,7 @@ export async function runTaskGranularityTests(): Promise<void> {
 
     const legacyContext = detectProjectContext(testDirectory);
     strictEqual(legacyContext.configuredTaskGranularity, undefined);
-    const legacyStatus = buildProjectStatusReport(legacyContext, "1.35.0");
+    const legacyStatus = buildProjectStatusReport(legacyContext, "1.36.0");
     strictEqual(legacyStatus.taskGranularity, "standard");
 
     // 5. Persist atomic-fast and preserve when omitted on update
@@ -96,7 +96,7 @@ export async function runTaskGranularityTests(): Promise<void> {
 
     const afterSet = detectProjectContext(testDirectory);
     strictEqual(afterSet.configuredTaskGranularity, "atomic-fast");
-    strictEqual(buildProjectStatusReport(afterSet, "1.35.0").taskGranularity, "atomic-fast");
+    strictEqual(buildProjectStatusReport(afterSet, "1.36.0").taskGranularity, "atomic-fast");
 
     writeProjectConfig(
       testDirectory,
